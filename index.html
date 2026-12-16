@@ -496,7 +496,7 @@ details.readkey:not([open])>summary{margin:0}
 <script>
 "use strict";
 
-const APP = { name: "CCM Markets", version: "2.0", edition: "browser edition", built: "2026-12-16T14:09" };
+const APP = { name: "CCM Markets", version: "2.0", edition: "browser edition", built: "2026-12-16T15:43" };
 
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
@@ -657,6 +657,24 @@ const Store = {
     else if (!d || d.app !== "CCM Markets" || d.kind !== "backup") throw new Error("This file is not a copy of CCM Markets.");
     return this.mergeFrom(d);
   },
+  replaceFrom(d) {
+    const now = new Date().toISOString(), obj = x => (x && typeof x === "object" && !Array.isArray(x) ? x : {}), seen = new Set(), watch = [], notes = {};
+    for (const w of Array.isArray(d.watch) ? d.watch : []) {
+      if (!w || !w.key || w.own === false || seen.has(w.key)) continue;
+      seen.add(w.key);
+      watch.push({ key: w.key, isin: w.isin || "", name: w.name || w.key, tv: w.tv || "", kind: w.kind || "", added: w.added || now, named: w.named !== false, issuer: !!w.issuer });
+    }
+    for (const [k, list] of Object.entries(obj(d.notes))) {
+      const l = (Array.isArray(list) ? list : []).filter(n => n && n.id && typeof n.text === "string").map(n => Object.assign({ id: n.id, text: n.text.slice(0, 4000), at: n.at || now }, n.edited ? { edited: n.edited } : {}));
+      if (l.length) notes[k] = l;
+    }
+    const history = (Array.isArray(d.history) ? d.history : []).filter(h => h && h.key).sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 1000);
+    Object.assign(this.data, { watch, notes, history, picks: Object.assign({}, obj(d.picks)), mine: Object.assign({}, obj(d.mine)), custom: Object.assign({}, obj(d.custom)) });
+    Object.assign(this.data.ids, obj(d.ids));
+    invTakeNewest([d]);
+    this.save();
+    return { watch: watch.length, notes: Object.values(notes).reduce((a, l) => a + l.length, 0), history: history.length, inv: this.invList().length };
+  },
   mergeFrom(d) {
     let notes = 0, watch = 0, hist = 0, inv = 0;
     for (const [k, list] of Object.entries(d.notes || {})) {
@@ -804,10 +822,11 @@ function deskAppShown(u) {
   } catch (e) { return u; }
 }
 function dataFileHTML(data, kind) {
-  const colleague = kind === "colleague", app = deskAppUrl();
+  const colleague = kind === "colleague", exp = kind === "export", app = exp ? "" : deskAppUrl();
   const json = JSON.stringify(data == null ? null : data).replace(/</g, "\\u003c");
   const n = colleague && data && data.inv && Array.isArray(data.inv.list) ? data.inv.list.length : 0;
-  const text = colleague ? `This file brings CCM's investments (${fmtInt(n)}) and their last check to a colleague's CCM Markets: open CCM Markets, press <b>Your data</b> (top right), then <b>Take from a copy</b>, and choose this file. It holds none of the sender's watchlist, notes or searches.`
+  const text = colleague ? `This file brings CCM's investments (${fmtInt(n)}) and their last check to a colleague's CCM Markets: open CCM Markets, press <b>Your data</b> (top right), then <b>Replace with a file</b>, and choose this file. Only CCM's investments change there, and only if this list is newer. It holds none of the sender's watchlist, notes or searches.`
+    : exp ? `This file holds your watchlist (${fmtInt(((data && data.watch) || []).length)} instruments), notes and searches, exported from ${esc(APP.name)} on your ${esc(data.from || "computer")} on ${esc(fmtDT(data.exported))}. To have them on your other device: open ${esc(APP.name)} there, press <b>Your data</b> (top right), then <b>Replace with a file</b>, and choose this file. What that device holds is replaced by what this file holds.`
     : "This file keeps your watchlist, notes, searches and CCM's investments for CCM Markets. The app writes it by itself (autosave) after each change: there is nothing to do with it. Leave it where it is, with its name; if it is moved or renamed, the app asks once where to keep your data.";
   return `<!DOCTYPE html>
 <html lang="en">
@@ -815,14 +834,14 @@ function dataFileHTML(data, kind) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="ccm-markets" content="${colleague ? "colleague" : "data"}">
-<title>CCM Markets - ${colleague ? "CCM's investments for a colleague" : "my data"}</title>
+<meta name="ccm-markets" content="${colleague ? "colleague" : exp ? "export" : "data"}">
+<title>CCM Markets - ${colleague ? "CCM's investments for a colleague" : exp ? "my data from my " + esc(data.from || "computer") : "my data"}</title>
 <style>body{margin:0;padding:48px 20px;background:#F5F5F5;color:#2C231F;font:15px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}main{max-width:640px;margin:0 auto;background:#fff;border:1px solid #E2DCD7;border-radius:10px;padding:28px 32px}h1{margin:0;font-size:22px;font-weight:600}.sub{margin:2px 0 18px;color:#6B625D}.btn{display:inline-block;margin:6px 0 14px;padding:10px 18px;border-radius:6px;background:#2C231F;color:#F5F5F5;text-decoration:none;font-weight:600}.btn:hover{background:#DF4223}small{color:#6B625D}</style>
 </head>
 <body>
 <main>
 <h1>CCM Markets</h1>
-<p class="sub">${colleague ? "CCM's investments, for a colleague" : "Your data"}</p>
+<p class="sub">${colleague ? "CCM's investments, for a colleague" : exp ? "Your data, to take to your other device" : "Your data"}</p>
 <p>${text}</p>
 ${app ? `<p><a class="btn" href="${esc(app)}">Open CCM Markets</a></p>\n` : ""}<p><small>Written ${esc(fmtDT(new Date()))}${app ? ` by CCM Markets at ${esc(deskAppShown(app))}` : ""}. No client data.</small></p>
 </main>
@@ -838,7 +857,7 @@ function appFileData(html) {
 }
 function deskOurs(text) {
   if (!String(text || "").trim()) return true;
-  if (/<meta name="ccm-markets" content="(?:data|colleague)">/.test(text)) return true;
+  if (/<meta name="ccm-markets" content="(?:data|colleague|export)">/.test(text)) return true;
   return appFileData(text) !== null;
 }
 const deskShown = () => { const d = Store.data; return JSON.stringify([d.watch.map(w => [w.key, w.name, w.tv, w.kind]), d.notes, d.history.map(h => h.key), (d.inv && d.inv.at) || "", (d.check && d.check.end) || "", d.prefs, d.mine, d.custom, d.picks]); };
@@ -913,10 +932,10 @@ async function deskSave(kind, auto) {
         await w.write(dataFileHTML(data, kind)); await w.close();
       } catch (e) { try { await w.abort(); } catch (x) {  } throw e; }
       if (kind === "mine") { const was = DESK.handle; DESK.handle = h; DESK.auto = "on"; DESK_AUTO.refused = false; if (!auto || was !== h) { try { await kv("put", "appFile", h); } catch (e) {  } } }
-      DESK.note = kind === "colleague" ? `Saved “${h.name}”: CCM's investments and their check only, without your watchlist, notes or searches. Your colleague takes it in with Your data › Take from a copy.` : auto ? "" : `Saved in “${h.name}” on your desktop: from now on your changes save themselves there.`;
+      DESK.note = kind === "colleague" ? `Saved “${h.name}”: CCM's investments and their check only, without your watchlist, notes or searches. Your colleague takes it in with Your data › Replace with a file, which changes only CCM's investments there.` : auto ? "" : `Saved in “${h.name}” on your desktop: from now on your changes save themselves there.`;
     } else {
       deskDownload(dataFileHTML(data, kind), kind === "colleague" ? DESK_FOR : DESK_NAME);
-      DESK.note = kind === "colleague" ? `Your browser put “${DESK_FOR}” in Downloads.` : `Your browser put “${DESK_NAME}” in Downloads: keep it on your desktop. Your data › Take from a copy reads it back.`;
+      DESK.note = kind === "colleague" ? `Your browser put “${DESK_FOR}” in Downloads.` : `Your browser put “${DESK_NAME}” in Downloads: keep it on your desktop. Your data › Replace with a file reads it back.`;
     }
     if (kind === "mine") DESK.data = data;
     return true;
@@ -965,7 +984,7 @@ function deskTell() {
       : first ? `<div class="wfbar-in"><span><b>Turn on autosave, once:</b> press it, and press Save in the window that opens on your desktop (the name ${DESK_NAME} is filled in). From then on the app keeps your watchlist, notes and CCM's investments in that file by itself, after each change. The app itself is not saved: new versions of it keep using the same file. Used CCM Markets before, in another browser or on another computer? Choose your file instead (${DESK_NAME}, or CCM Markets.html if you turned on autosave before 10 December 2026) and Replace: the app reads it first and adds what is here.</span><button class="btn primary" type="button" id="deskBarSave">Turn on autosave</button></div>`
       : wait ? `<div class="wfbar-in"><span><b>Chrome asks for your leave to keep saving</b> into ${esc(deskFile())} on your desktop (it asks when Chrome was closed since, unless you chose “Allow on every visit”). Press <b>Allow</b>, then choose <b>Allow on every visit</b> in Chrome's question: from then on it saves by itself and Chrome does not ask again. Your changes are safe in this browser meanwhile.</span><button class="btn primary" type="button" id="deskBarSave">Allow</button></div>`
       : off ? `<div class="wfbar-in"><span><b>Autosave is off until the app is opened again:</b> Chrome was told “Don't allow”. Your changes are safe in this browser; press <b>Save on my desktop</b> to write them into ${esc(deskFile())} now. Next time, choose “Allow on every visit”, and it saves by itself.</span><button class="btn primary" type="button" id="deskBarSave">Save on my desktop</button></div>`
-      : old ? `<div class="wfbar-in"><span><b>CCM's investments are not saved on your desktop yet.</b> Save them in a file on your desktop (${DESK_NAME}): this browser may clear them when it closes, and Your data › Take from a copy reads them back.</span><button class="btn primary" type="button" id="deskBarSave">Save on my desktop</button></div>` : "";
+      : old ? `<div class="wfbar-in"><span><b>CCM's investments are not saved on your desktop yet.</b> Save them in a file on your desktop (${DESK_NAME}): this browser may clear them when it closes, and Your data › Replace with a file reads them back.</span><button class="btn primary" type="button" id="deskBarSave">Save on my desktop</button></div>` : "";
     if ($("#deskRetry")) $("#deskRetry").onclick = () => deskSave("mine");
     if ($("#deskBarSave")) $("#deskBarSave").onclick = deskSaveClick;
   }
@@ -6199,9 +6218,11 @@ function pageWatch() {
     $("#main").innerHTML = `<h1>My watchlist</h1>${watchRemovedHTML()}<div class="card"><p>Your watchlist is empty. The app opens here, so the instruments you follow are the first thing you see.</p>
       <p class="muted">Search an instrument, open it and press <b>☆ Add to watchlist</b>; or add a whole list of ISINs at once (an Excel file, or a watchlist a colleague exported): <button class="mini" type="button" id="wImport0">Add a list of ISINs</button>. The markets are in the <a href="#home">Overview</a> tab.</p>
       <form class="hsearch" id="wsForm" autocomplete="off" style="max-width:640px"><input id="wsQ" type="search" placeholder="Search by ISIN, ticker or company name" aria-label="Search instruments"><button type="submit">Search</button><div class="sugg" id="wsSugg" hidden></div></form>
+      <p class="muted" id="wFromOtherLine" style="margin-top:14px">Your watchlist is on your computer or your phone? There, press <b>Your data</b> › <b>Export my data</b> and send the file to yourself; here, <button class="mini" type="button" id="wFromOther">Your data</button> › <b>Replace with a file</b>.</p>
       <p class="muted" style="margin-top:14px">CCM's investments, from an extract of the portfolio system, are in the <a href="#home">Overview</a>.</p></div>`;
     wireSearch($("#wsForm"), $("#wsQ"), $("#wsSugg"));
     $("#wImport0").onclick = () => importModal({ target: "watch" });
+    $("#wFromOther").onclick = () => backupModal();
     wirePutBack();
     return;
   }
@@ -6709,7 +6730,7 @@ function pageHelp() {
     <li>No price shown? For an ISIN that no free panel shows (a fund, a bond, a small company, or a share whose trading is suspended or has ended), the page looks for its latest price at Euroinvestor and onvista, with the time it came in, and offers TradingView's market when their codes lead to one; <b>Last price on public pages</b> opens the official exchange page, Börse Frankfurt or MarketScreener for that ISIN. If you know its TradingView symbol, type it under <b>Show prices with a TradingView symbol</b>: the app asks TradingView first and keeps it only if TradingView shows it.</li>
     <li>News: on a share's page, <b>Key points</b> are written on this computer by the AI built into Google Chrome, from the latest articles listed under them; the small numbers show which article each point comes from. They are prepared in the background for the companies you follow (your watchlist, the Overview's top 20, those you opened in the last 7 days, then CCM's shares; 40 at most, every 3 hours), so a company's page shows them at once; if newer articles are out, Chrome writes them again within the minute. When the app opens on a computer whose Chrome has not downloaded its AI yet, it asks to download it once (about 4 GB); the download carries on in the background. The articles come from The Wall Street Journal, MarketWatch, CNBC, The New York Times, Cinco Días, El País and other news sites, each with its own summary and a link. Those of the companies you follow are looked for in the background every 30 minutes, so their pages show them at once; another company's articles take 10 to 30 seconds the first time, and are then kept 3 days on this computer, shown at once with when they were found while newer ones are looked for. If the app looks for the wrong name, press <b>Change</b> under the list. Google's AI and Google News, under the articles, open in a new tab for more. In My watchlist, <b>News about my companies</b> shows the latest headlines of every company at once.</li>
     <li><b>Report</b> (in My watchlist) prints or saves as PDF a summary of the instruments you choose from your watchlist, on the report's own page, as many as you like: today's prices, identity, issuer and register data, sources and the standard warnings, and for bonds their changes over 1 day, 1 week, 1 month, the year to date and 1 year. It is for CCM's advisors and is not given to clients (the printed page says so); it has no client names.</li>
-    <li>Clearing the browser's data deletes only what was not saved on your desktop. After that, in another browser or on another computer, press <b>Turn on autosave</b> (or <b>Your data</b>, top right) and choose your data file: the app reads it first and keeps it up to date from then on. <b>Your data</b> › Take from a copy adds a file's data without writing to it.</li>
+    <li>Clearing the browser's data deletes only what was not saved on your desktop. After that, in another browser or on another computer, press <b>Turn on autosave</b> (or <b>Your data</b>, top right) and choose your data file: the app reads it first and keeps it up to date from then on. <b>Your data</b> moves your watchlist, notes and searches between your phone and your computer: <b>Export my data</b> on one makes a file to send yourself; <b>Replace with a file</b> on the other puts them in place of what is there (CCM's investments only when the file's list is newer).</li>
     <li>Do not write client names or client data in notes.</li></ul></div>
   <div class="card"><h2>What leaves this device</h2><ul>
     <li>To TradingView: the symbol of each panel shown, the page address and the computer's IP address.</li>
@@ -6740,41 +6761,86 @@ function deskBoxDraw() {
   if ($("#deskBoxSave")) $("#deskBoxSave").onclick = deskSaveClick;
   if ($("#deskBoxColleague")) $("#deskBoxColleague").onclick = () => deskSave("colleague");
 }
+const deviceWord = () => (window.matchMedia && matchMedia("(pointer: coarse)").matches ? (phoneNow() ? "phone" : "tablet") : "computer");
+function exportData() {
+  const d = Object.assign(JSON.parse(Store.exportJSON()), { kind: "export", from: deviceWord() });
+  if (Store.data.prefs.invCleared) d.prefs = { invCleared: Store.data.prefs.invCleared };
+  return d;
+}
+const exportName = d => `${APP.name} - my data from my ${d.from} ${localYMD(new Date(d.exported))}.html`;
+function copyWords(d) {
+  const nw = (n, one, more) => fmtInt(n) + " " + (n === 1 ? one : more), inv = d.inv && Array.isArray(d.inv.list) ? d.inv.list.length : 0;
+  const notes = Object.values(d.notes && typeof d.notes === "object" ? d.notes : {}).reduce((a, l) => a + (Array.isArray(l) ? l.length : 0), 0);
+  return [nw((d.watch || []).filter(w => w && w.key && w.own !== false).length, "instrument in the watchlist", "instruments in the watchlist"), nw(notes, "note", "notes"),
+    nw((d.history || []).length, "search", "searches")].join(", ") + (inv ? `, ${fmtInt(inv)} of CCM's investments` : "");
+}
+function copyData(text) {
+  if (/^\s*</.test(text)) { const d = appFileData(text); if (!d) throw new Error("This file is a page, but not one of CCM Markets' data files."); return d; }
+  let d = null;
+  try { d = JSON.parse(text); } catch (e) { d = null; }
+  if (d && d.app === "CCM Markets" && d.kind === "working file" && d.data && typeof d.data === "object") return d.data;
+  if (!d || d.app !== "CCM Markets" || (d.kind !== "backup" && d.kind !== "export")) throw new Error("This file is not a copy of CCM Markets.");
+  return d;
+}
 function takeCopy(d) {
   if (d.kind === "colleague") { const n = invTakeNewest([d]) ? Store.invList().length : 0; deskTell(); return { notes: 0, watch: 0, history: 0, inv: n }; }
   const r = Store.mergeFrom(d);
   if (invTakeNewest([d])) r.inv = Store.invList().length;
   deskTell(); return r;
 }
-function backupModal() {
+function backupModal(msg) {
   const d = Store.data, web = !deskAvailable();
+  if (typeof msg !== "string") msg = "";
   $("#modalRoot").innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="bkTitle"><div class="box">
     <h2 id="bkTitle">Your data</h2>
     <p class="small">${[[d.history.length, "search", "searches"], [Object.values(d.notes).reduce((a, l) => a + l.length, 0), "note", "notes"], [d.watch.length, "instrument in the watchlist", "instruments in the watchlist"]].map(([n, one, more]) => fmtInt(n) + " " + (n === 1 ? one : more)).join(", ")}${Store.invList().length ? `, ${fmtInt(Store.invList().length)} of CCM's investments` : ""}. <span data-where="here">${esc(deskWhere(true))}</span></p>
     <h3>${web ? "In this browser" : "On your desktop"}</h3><div id="deskBox"></div>
-    ${web ? `<p class="small muted" style="margin:8px 0 6px">A backup is a file with your notes, watchlist and searches, and CCM's investments: another copy takes it in below.</p><button class="btn" type="button" id="bkExport">Download a backup</button>` : ""}
-    <h3>From another copy</h3><p class="small muted">Adds the notes, watchlist and searches of another copy of CCM Markets (a data file such as ${esc(DESK_NAME)}, a copy for a colleague, an app file with data inside from before 10 December 2026${web ? ", or a backup" : ", or an older backup"}) to this one, and its list of CCM's investments when it is newer than yours; nothing here is deleted.</p>
-    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label class="small">Take from a copy: <input type="file" id="bkFile" accept=".html,.htm,.json,text/html,application/json"></label></div>
-    <p class="small" id="bkMsg"></p><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" type="button" id="bkClose">Close</button></div></div></div>`;
+    <h3>Your phone and your computer</h3>
+    <p class="small muted" id="bkHow">To have the same watchlist, notes and searches on both: press <b>Export my data</b> here and send the file to yourself (e-mail, Teams, AirDrop…); on the other device, press <b>Your data</b> › <b>Replace with a file</b> and choose it. What that device holds is replaced by what the file holds; CCM's investments, only when the file's list is newer.</p>
+    <div class="row" style="gap:8px 12px;flex-wrap:wrap;align-items:center"><button class="btn" type="button" id="bkExport">Export my data</button>
+      <label class="small">Replace with a file: <input type="file" id="bkFile" accept=".html,.htm,.json,text/html,application/json"></label></div>
+    <p class="small muted" style="margin:6px 0 0">A colleague's file of CCM's investments is taken here too: it changes only those.</p>
+    <div id="bkAsk"></div><p class="small" id="bkMsg">${msg}</p><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" type="button" id="bkClose">Close</button></div></div></div>`;
   deskBoxDraw();
   $("#bkClose").onclick = () => { $("#modalRoot").innerHTML = ""; };
-  if ($("#bkExport")) $("#bkExport").onclick = () => {
-    const blob = new Blob([Store.exportJSON()], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "CCM Markets backup " + new Date().toISOString().slice(0, 10) + ".json";
-    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    $("#bkMsg").textContent = "Backup file downloaded.";
+  $("#bkExport").onclick = () => {
+    const data = exportData(), name = exportName(data), html = dataFileHTML(data, "export");
+    const say = t => { if ($("#bkMsg")) $("#bkMsg").innerHTML = t; };
+    const download = () => {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([html], { type: "text/html" })); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      say(`Your browser put <b>${esc(name)}</b> in Downloads${data.from === "computer" ? "" : " (on an iPhone, in Files)"}: send it to yourself, and on the other device press Your data › Replace with a file.`);
+    };
+    let file = null;
+    try { file = new File([html], name, { type: "text/html" }); } catch (e) { file = null; }
+    if (data.from !== "computer" && file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: name })
+        .then(() => say(`Sent: <b>${esc(name)}</b>. On the other device, press Your data › Replace with a file and choose it.`))
+        .catch(e => { if (e && e.name === "AbortError") say("Not sent."); else download(); });
+    } else download();
   };
   $("#bkFile").onchange = async ev => {
     const f = ev.target.files[0]; if (!f) return;
-    try {
-      const text = await f.text();
-      let r;
-      if (/^\s*</.test(text)) { const dd = appFileData(text); if (!dd) throw new Error("This file is a page, but not one of CCM Markets' data files."); r = takeCopy(dd); }
-      else r = Store.importJSON(text);
-      const nw = (n, one, more) => fmtInt(n) + " " + (n === 1 ? one : more);
-      $("#bkMsg").innerHTML = `<span class="ok">Taken:</span> ${nw(r.notes, "note", "notes")}, ${nw(r.watch, "watchlist entry", "watchlist entries")}, ${nw(r.history, "search", "searches")}${r.inv ? `, ${fmtInt(r.inv)} of CCM's investments` : ""} added.`;
-      deskTell();
-    } catch (e) { $("#bkMsg").innerHTML = `<span class="bad">${esc(e.message && e.message.startsWith("This file") ? e.message : "This file could not be read as a copy of CCM Markets.")}</span>`; }
+    $("#bkAsk").innerHTML = ""; $("#bkMsg").textContent = "";
+    let c;
+    try { c = copyData(await f.text()); }
+    catch (e) { ev.target.value = ""; $("#bkMsg").innerHTML = `<span class="bad">${esc(e.message && e.message.startsWith("This file") ? e.message : "This file could not be read as a copy of CCM Markets.")}</span>`; return; }
+    ev.target.value = "";
+    if (c.kind === "colleague") {
+      const r = takeCopy(c);
+      $("#bkMsg").innerHTML = r.inv ? `<span class="ok">Taken:</span> ${fmtInt(r.inv)} of CCM's investments, from a colleague's file. Your watchlist, notes and searches stay as they are.`
+        : "A colleague's file of CCM's investments: your list is as new or newer, so nothing changed.";
+      route(); return;
+    }
+    const when = c.exported ? ` It was exported on ${esc(fmtDT(c.exported))}${c.from ? `, from your ${esc(c.from)}` : ""}.` : c.written ? ` It was written on ${esc(fmtDT(c.written))}.` : "";
+    $("#bkAsk").innerHTML = `<div class="notice info" style="margin-top:10px"><div><p style="margin:0 0 6px"><b>${esc(f.name)}</b> holds ${esc(copyWords(c))}.${when}</p>
+      <p style="margin:0 0 8px">${storeHasContent(Store.data) ? `It replaces what is here: ${esc(copyWords(Store.data))}.` : "Nothing is here yet."} CCM's investments are taken only if its list is newer.</p>
+      <div class="row" style="gap:8px"><button class="btn primary" type="button" id="bkYes">Replace</button><button class="btn" type="button" id="bkNo">Cancel</button></div></div></div>`;
+    $("#bkNo").onclick = () => { $("#bkAsk").innerHTML = ""; $("#bkMsg").textContent = "Nothing changed."; };
+    $("#bkYes").onclick = () => {
+      Store.replaceFrom(c); deskTell(); route();
+      backupModal(`<span class="ok">Replaced:</span> ${esc(copyWords(Store.data))} here now.`);
+    };
   };
 }
 
