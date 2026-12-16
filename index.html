@@ -377,8 +377,6 @@ a.chip.invchip{background:#e7eef4;color:#22435e;text-decoration:none}
 .bondt tbody tr.hasnote:has(+ tr.rownote:hover),.livet tbody tr.hasnote:has(+ tr.rownote:hover){background:var(--pigelin)}
 .mdbox .tvwait{margin:14px 0 0 12px}
 .livet .lwin{display:none}
-.phone-only{display:none}
-@media(max-width:600px){.phone-only{display:block}}
 details.readkey>summary{cursor:pointer}
 details.readkey:not([open])>summary{margin:0}
 @media(max-width:600px){
@@ -391,19 +389,66 @@ details.readkey:not([open])>summary{margin:0}
   nav.tabs{padding:0 6px;scrollbar-width:none}
   nav.tabs::-webkit-scrollbar{display:none}
   nav.tabs a{padding:8px 10px 9px}
-  .mdbox tv-market-data{--ccm-namew:104px}
-  .livet th,.livet td{padding:7px 5px}
-  .livet td.lname{min-width:112px}
-  .livet td.lpx .small{white-space:normal;min-width:84px;max-width:38vw;margin-left:auto}
-  table.livet[data-lview=prices] th.lwh,table.livet[data-lview=prices] td.lwhen{display:none}
+  main{padding:16px 12px 32px}
+  .card{margin-left:-12px;margin-right:-12px;border-radius:0;border-left:0;border-right:0;padding:14px 12px}
+  .report{padding:16px 12px}
+  .mdbox tv-market-data{--ccm-namew:9999px}
+  table.livet,table.livet>tbody,table.bondt,table.bondt>tbody{display:block}
+  table.livet>thead,table.bondt>thead{display:none}
+  table.livet tr.lgroup,table.livet tr.lgroup>th{display:block}
+  table.livet tr.rownote,table.livet tr.rownote>td,table.bondt tr.rownote,table.bondt tr.rownote>td{display:block}
+  table.livet tr.rownote>td,table.bondt tr.rownote>td{padding:0 0 9px;border-bottom:1px solid var(--line)}
+  .livet tr.lrow,.bondt tr.brow{display:grid;column-gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .livet tr.lrow.hasnote,.bondt tr.brow.hasnote{border-bottom:0}
+  .livet tr.lrow>td,.bondt tr.brow>td{display:block;padding:0;border:0;min-width:0;white-space:normal}
+  .livet tr.lrow>td.lp::before,.bondt tr.brow>td.bp::before,.bondt tr.brow>td.bytm::before,.bondt tr.brow>td.bytc::before{content:attr(data-l);display:block;font-size:11px;line-height:1.35;font-weight:600;color:var(--muted)}
+  .livet tr.lrow>td.lp,.bondt tr.brow>td.bp,.bondt tr.brow>td.bytm,.bondt tr.brow>td.bytc{grid-row:3;margin-top:5px;text-align:left;font-size:13.5px}
+  .livet tr.lrow{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .livet tr.lrow>td.lname,.livet tr.lrow>td.lpx{display:contents}
+  .livet tr.lrow>td.lname>a{grid-column:1/4;grid-row:1}
+  .livet tr.lrow>td.lname>div{grid-column:1/4;grid-row:2}
+  .livet tr.lrow>td.lpx>*{grid-column:4/6;grid-row:1;justify-self:end;text-align:right}
+  .livet tr.lrow>td.lpx>b{white-space:nowrap}
+  .livet tr.lrow>td.lpx>div{grid-column:1/-1;grid-row:3;justify-self:start;text-align:left;max-width:none;min-width:0;margin:0}
+  .livet tr.lrow>td.lchg{grid-column:4/6;grid-row:2;text-align:right}
+  .livet tr.lrow>td.lwhen{display:none}
+  .livet tr.lrow>td.lp{grid-row:4}
+  .livet tr.lrow>td.lp:empty{display:none}
+  .livet.heat tr.lrow>td.lp,.livet.heat tr.lrow>td.lchg{padding:1px 4px;border-radius:4px}
   table.livet[data-lview=prices] .lwin{display:block}
+  .bondt tr.brow{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.78fr) minmax(0,1.37fr);column-gap:6px}
+  .bondt tr.brow>td.bname{grid-column:1/5;grid-row:1/3}
+  .bondt tr.brow>td.bpx{grid-column:5/7;grid-row:1;text-align:right}
+  .bondt tr.brow>td.bpx>b{white-space:nowrap}
+  .bondt tr.brow>td.bchg{grid-column:5/7;grid-row:2;text-align:right}
+  .bondt tr.brow>td.bytm{grid-column:5}
+  .bondt tr.brow>td.bytc{grid-column:6}
+  .bondt tr.brow>td.bytc>div{font-size:11.5px;line-height:1.3}
+  .bondt tr.brow>td.bp:empty,.bondt tr.brow>td.bytm:empty,.bondt tr.brow>td.bytc:empty{display:none}
+  .bondt tr.brow>td.bytm .bwhy,.bondt tr.brow>td.bytc .bwhy{display:none}
+  .bondt tr.brow:has(td.bpx .bwhy)>td.bytm,.bondt tr.brow:has(td.bpx .bwhy)>td.bytc{display:none}
   table.stackm thead{display:none}
   table.stackm,table.stackm tbody,table.stackm tr,table.stackm td{display:block;width:auto}
   table.stackm tr{border-bottom:1px solid var(--line);padding:6px 0}
   table.stackm td{border:0;padding:3px 0;min-width:0!important}
   table.stackm td[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+  table.stackm td:first-child{font-weight:600}
+  table.plist>thead{display:none}
+  table.plist,table.plist>tbody,table.plist tr{display:block;width:auto}
+  table.plist tr{padding:8px 0;border-bottom:1px solid var(--line)}
+  table.plist td{display:inline;padding:0;border:0;white-space:normal;text-align:left}
+  table.plist td:first-child{display:block;margin-bottom:2px;font-weight:600}
+  table.plist td+td{font-size:13.5px}
+  table.plist td:empty{display:none}
+  table.plist td:nth-child(n+3)::before{content:" · ";color:var(--muted)}
+  table.plist td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+  table.plist td[data-l]:nth-child(n+3)::before{content:" · " attr(data-l) ": "}
 }
-@media(max-width:380px){.mdbox tv-market-data{--ccm-namew:88px}}
+@media(max-width:380px){
+  .bondt tr.brow{column-gap:4px}
+  .bondt tr.brow>td.bp,.bondt tr.brow>td.bytm,.bondt tr.brow>td.bytc{font-size:12.5px}
+  .bondt tr.brow>td.bytc>div{font-size:11px}
+}
 
 </style>
 </head>
@@ -443,7 +488,7 @@ details.readkey:not([open])>summary{margin:0}
 <script>
 "use strict";
 
-const APP = { name: "CCM Markets", version: "2.0", edition: "browser edition", built: "2026-12-16T09:46" };
+const APP = { name: "CCM Markets", version: "2.0", edition: "browser edition", built: "2026-12-16T12:37" };
 
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
@@ -1411,8 +1456,8 @@ const bp = d => d == null ? "" : (d > 0 ? "+" : d < 0 ? "−" : "") + fmtNum(Mat
 function irsTableHTML(data, only) {
   const rows = (only || IRS_AREAS).map(cc => irsRow(data, cc)).filter(Boolean);
   if (!rows.length) return "";
-  return `<div class="tbl-scroll"><table class="irs"><thead><tr><th>10-year government bond</th><th class="n">Yield</th><th class="n">On the month</th><th class="n">On the year</th><th class="n">Gap to Germany</th></tr></thead><tbody>${rows.map(r =>
-    `<tr><td>${esc(IRS_NAME[r.cc] || r.cc)}<div class="small muted">${esc(monthName(r.ym))} average</div></td><td class="n">${fmtNum(r.v, 2)}%</td><td class="n ${r.m > 0 ? "pos" : r.m < 0 ? "neg" : ""}">${bp(r.m)}</td><td class="n ${r.y > 0 ? "pos" : r.y < 0 ? "neg" : ""}">${bp(r.y)}</td><td class="n">${r.cc === "DE" ? "–" : bp(r.de)}</td></tr>`).join("")}</tbody></table></div>
+  return `<div class="tbl-scroll"><table class="irs plist"><thead><tr><th>10-year government bond</th><th class="n">Yield</th><th class="n">On the month</th><th class="n">On the year</th><th class="n">Gap to Germany</th></tr></thead><tbody>${rows.map(r =>
+    `<tr><td>${esc(IRS_NAME[r.cc] || r.cc)}<div class="small muted">${esc(monthName(r.ym))} average</div></td><td class="n" data-l="Yield">${fmtNum(r.v, 2)}%</td><td class="n ${r.m > 0 ? "pos" : r.m < 0 ? "neg" : ""}" data-l="On the month">${bp(r.m)}</td><td class="n ${r.y > 0 ? "pos" : r.y < 0 ? "neg" : ""}" data-l="On the year">${bp(r.y)}</td><td class="n" data-l="Gap to Germany">${r.cc === "DE" ? "–" : bp(r.de)}</td></tr>`).join("")}</tbody></table></div>
     <p class="small muted irsnote" style="margin:4px 0 0">Yield: the month's average, in % a year. On the month: the change from the month before; on the year: from the same month a year earlier; gap to Germany: the difference from Germany's yield. bp: basis points, hundredths of a percentage point (−6 bp is −0.06).</p>`;
 }
 function easterSundayUtc(y) {
@@ -2665,9 +2710,14 @@ function tvTableNames(el, sectors) {
 }
 const TV_SHEETS = new Map();
 const TV_NAMEW_CSS = ".text{max-inline-size:var(--ccm-namew,180px)!important}";
-const TV_PHONE_CSS = "@media (max-width:600px){:host([data-ccm-v=overview]) .col-headers-inner,:host([data-ccm-v=overview]) .body-inner{grid-template-columns:minmax(62px,1fr) 0 minmax(62px,1fr) repeat(4,minmax(66px,1fr))!important;min-inline-size:0!important}"
+const TV_PHONE_CSS = "@media (max-width:600px){.row-headers-inner{inline-size:100%!important}.row-header,.corner{padding-inline:8px!important}"
+  + ":host([data-ccm-v=overview]) .table-wrapper{grid-template-columns:minmax(0,1fr) max-content!important}"
+  + ":host([data-ccm-v=overview]) .col-headers-inner,:host([data-ccm-v=overview]) .body-inner{grid-template-columns:minmax(0,1fr) 0 minmax(0,1fr) 0 0 0 0!important;min-inline-size:0!important}"
   + ":host([data-ccm-v=overview]) .col-header,:host([data-ccm-v=overview]) .body-cell{padding-inline:6px!important}"
-  + ":host([data-ccm-v=overview]) .col-header[data-key=change],:host([data-ccm-v=overview]) .body-cell[data-field-key=change]{visibility:hidden;padding:0!important;border:0!important;overflow:hidden;min-inline-size:0!important}}";
+  + ":host([data-ccm-v=overview]) .col-header:not([data-key=price]):not([data-key=change-percent]),:host([data-ccm-v=overview]) .body-cell:not([data-field-key=price]):not([data-field-key=change-percent]){visibility:hidden;padding:0!important;border:0!important;overflow:hidden;min-inline-size:0!important}"
+  + ":host([data-ccm-v=performance]) .table-wrapper{grid-template-columns:minmax(0,40%) minmax(0,1fr)!important}"
+  + ":host([data-ccm-v=performance]) .col-headers-inner,:host([data-ccm-v=performance]) .body-inner{grid-template-columns:minmax(78px,1fr) repeat(5,minmax(66px,1fr))!important;min-inline-size:0!important}"
+  + ":host([data-ccm-v=performance]) .col-header,:host([data-ccm-v=performance]) .body-cell{padding-inline:6px!important}}";
 function tvSheet(css) { if (!TV_SHEETS.has(css)) { let sh = null; try { sh = new CSSStyleSheet(); sh.replaceSync(css); } catch (e) { sh = null; } TV_SHEETS.set(css, sh); } return TV_SHEETS.get(css); }
 const TV_ROW = 44, TV_STEP = { first: 12, more: 15, waitMs: 3000, once: 25 };
 const TV_NUDGE = { afterMs: 3000, max: 2 };
@@ -3260,8 +3310,8 @@ function pageResults(q) {
   const Q = q.toUpperCase().replace(/\s+/g, "");
   $("#main").innerHTML = `${NAV.stack.length ? backBar(NAV.stack[NAV.stack.length - 1].h, navLabel(NAV.stack[NAV.stack.length - 1].h).replace(/^the /, "").replace(/^./, c => c.toUpperCase()), "Search") : ""}<h1>Search: ${esc(q)}</h1>
     ${ISIN_RE.test(Q) && !isinValid(Q) ? `<div class="notice err">${esc(Q)} is not a valid ISIN: the last digit (check digit) does not match. Check for a typing error.</div>` : ""}
-    ${mk.length ? `<div class="card"><h2>Markets</h2><table><tbody>${mk.map(m => `<tr class="click" data-go="#m=${esc(encodeURIComponent(m.symbol))}&n=${esc(encodeURIComponent(m.name))}"><td><b>${esc(m.name)}</b></td><td class="mono small">${esc(m.symbol)}</td></tr>`).join("")}</tbody></table></div>` : ""}
-    <div class="card">${r.length ? `<div class="tbl-scroll"><table><thead><tr><th>Name</th><th>ISIN</th><th>Type</th><th>Country</th><th>Shown on</th></tr></thead><tbody>${r.map(e => { const l = listingsOf(e)[0];
+    ${mk.length ? `<div class="card"><h2>Markets</h2><table class="plist"><tbody>${mk.map(m => `<tr class="click" data-go="#m=${esc(encodeURIComponent(m.symbol))}&n=${esc(encodeURIComponent(m.name))}"><td><b>${esc(m.name)}</b></td><td class="mono small">${esc(m.symbol)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+    <div class="card">${r.length ? `<div class="tbl-scroll"><table class="plist"><thead><tr><th>Name</th><th>ISIN</th><th>Type</th><th>Country</th><th>Shown on</th></tr></thead><tbody>${r.map(e => { const l = listingsOf(e)[0];
       return `<tr class="click" data-go="#i=${esc(e.isin)}"><td><b>${esc(e.name)}</b></td><td class="mono">${esc(e.isin)}</td><td>${esc(typeLabel(e))}</td><td>${esc(e.country)}</td><td class="small">${l ? esc(l.ticker) + " · " + esc(VENUES[l.venue].name) : ""}</td></tr>`; }).join("")}</tbody></table></div>`
     : `<p>Nothing in the app's directory matches <b>${esc(q)}</b>.</p><p class="small muted">Funds are not in the directory: search them by ISIN and the app identifies them from the official registers. A share or ETF listed recently may also be missing; its ISIN still works.</p>`}</div>
     ${BOND_FIG.onvista || BOND_FIG.nykredit ? `<div class="card" id="qBonds"></div>` : ""}`;
@@ -3326,7 +3376,7 @@ async function renderBondSearch(el, q, title) {
   el.innerHTML = `${cardHead(title || "Bonds", srcTag(nyk ? "Nykredit and onvista" : "onvista", "bonds traded in Germany"))}
     ${!o.ok ? `<p class="notice warn">onvista did not answer (${esc(o.error)}). Search a bond by its ISIN, or try again later.</p>` : ""}
     ${shown.length ? `<p class="small muted" style="margin:0 0 6px">${rows.length} bond${rows.length === 1 ? "" : "s"} of “${esc(used)}”${filt ? " " + esc(filt) : ""}${o.total > o.list.length ? `; onvista has ${o.total} in all and gives the first ${o.list.length}` : ""}, by maturity, those already repaid last. Open one for its price, with the time it came in.</p>
-      <div class="tbl-scroll" style="max-height:420px;overflow:auto"><table><thead><tr><th>Bond</th><th>ISIN</th><th>Maturity</th><th>Currency</th></tr></thead><tbody>${shown.map(b => `<tr class="click" data-go="#i=${esc(b.isin)}">
+      <div class="tbl-scroll" style="max-height:420px;overflow:auto"><table class="plist"><thead><tr><th>Bond</th><th>ISIN</th><th>Maturity</th><th>Currency</th></tr></thead><tbody>${shown.map(b => `<tr class="click" data-go="#i=${esc(b.isin)}">
         <td>${esc(b.name)}</td><td class="mono">${esc(b.isin)}</td><td>${esc(b.mat ? fmtDate(b.mat) : "–")}${gone(b) ? ` <span class="small muted">matured</span>` : ""}</td><td>${esc(b.ccy || "")}</td></tr>`).join("")}</tbody></table></div>`
     : o.ok ? `<p class="muted" style="margin:0">No bond found for “${esc(words)}”${filt ? " " + esc(filt) : ""}. onvista finds bonds by the start of the issuer's name (for example “Volkswagen”, “BMW”, “Bundesrepublik”); the ISIN always works.</p>` : ""}`;
   $$("tr[data-go]", el).forEach(tr => tr.onclick = () => go(tr.dataset.go));
@@ -3489,7 +3539,7 @@ function pageInstrument(isin) {
     rows.push(["Identity, sector, listings", e ? "Instrument directory bundled in the app (FinanceDatabase, snapshot " + (DIR.meta ? fmtDate(DIR.meta.version) : "") + ")" : "Not in the directory", "Reference", "With each new version of the app"]);
     rows.push(["Issuer", "GLEIF, the global LEI register", "Reference", gleif && gleif.next ? "Next check " + fmtDT(gleif.next) : "Once a week"]);
     rows.push(["Type, currency, bond terms, trading venues", "ESMA register (FIRDS)", "Reference", firds && firds.blocked ? "Opened on ESMA's website (ESMA does not let pages read it)" : firds && firds.next ? "Next check " + fmtDT(firds.next) : "Once a day"]);
-    $("#isrc").innerHTML = `<div class="tbl-scroll"><table><thead><tr><th>What</th><th>Source</th><th>Kind</th><th>Updates</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    $("#isrc").innerHTML = `<div class="tbl-scroll"><table class="stackm"><thead><tr><th>What</th><th>Source</th><th>Kind</th><th>Updates</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ` data-l="${["", "Source", "Kind", "Updates"][i]}"` : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   };
   const firstSel = sel, eurFirst = sel && sel.ccy !== "EUR" ? ls.find(l => l.venue === "GETTEX") : null, lst = $("#lst");
   const mayMove = !!(sel && !chosen && !(picked && sel.tv === picked) && !custom && ls.length > 1 && tvSaid(isin, sel.tv) !== "ok");
@@ -3679,9 +3729,9 @@ function onvFigHTML(o, rec) {
     ["Change today", q.chgPct != null ? esc((q.chgPct > 0 ? "+" : q.chgPct < 0 ? "−" : "") + fmtNum(Math.abs(q.chgPct), 2) + "%") : ""]];
   const qs = (o.quotes || []).slice().sort((a, b) => (Date.parse(b.at || b.bidAt) || 0) - (Date.parse(a.at || a.bidAt) || 0));
   const venues = qs.length > 1 ? `<details class="small" id="onvVenues" style="margin-top:6px"><summary>All ${qs.length} venues, with the time of each price</summary>
-    <div class="tbl-scroll"><table><thead><tr><th>Venue</th><th>Last</th><th>When</th><th>Bid / ask</th><th>When</th></tr></thead><tbody>${qs.map(v => `<tr${v === q ? ' class="on"' : ""}>
-      <td>${esc(v.venue)}${v.rt ? "" : ' <span class="muted">(delayed)</span>'}</td><td>${v.last != null ? esc(px(v.last)) : "–"}</td><td>${esc(whenText(v.at))}</td>
-      <td>${v.bid != null || v.ask != null ? esc(px(v.bid) + " / " + px(v.ask)) : "–"}</td><td>${esc(whenText(v.bidAt))}</td></tr>`).join("")}</tbody></table></div></details>` : "";
+    <div class="tbl-scroll"><table class="plist"><thead><tr><th>Venue</th><th>Last</th><th>When</th><th>Bid / ask</th><th>When</th></tr></thead><tbody>${qs.map(v => `<tr${v === q ? ' class="on"' : ""}>
+      <td>${esc(v.venue)}${v.rt ? "" : ' <span class="muted">(delayed)</span>'}</td><td data-l="Last">${v.last != null ? esc(px(v.last)) : "–"}</td><td data-l="when">${esc(whenText(v.at))}</td>
+      <td data-l="Bid / ask">${v.bid != null || v.ask != null ? esc(px(v.bid) + " / " + px(v.ask)) : "–"}</td><td data-l="when">${esc(whenText(v.bidAt))}</td></tr>`).join("")}</tbody></table></div></details>` : "";
   const figs = [["Yield to maturity", f.ytm != null ? `<b>${esc(pctText(f.ytm))}</b>` : "Not given"], ["Current yield", f.cy != null ? esc(pctText(f.cy)) : ""],
     ["Spread", f.spread != null ? esc((f.spread >= 0 ? "+" : "−") + fmtNum(Math.abs(f.spread * 100), 0) + " bp" + (f.bench ? " to " + f.bench : "")) : ""],
     ["Modified duration", f.mod != null ? esc(fmtNum(f.mod, 2)) : ""], ["Macaulay duration", f.mac != null ? esc(fmtNum(f.mac, 2) + " years") : ""], ["Convexity", f.conv != null ? esc(fmtNum(f.conv, 2)) : ""],
@@ -3831,8 +3881,8 @@ function bondTableHTML(items, id, opt) {
   const rows = items.slice().sort(byItemName).map(x => {
     const href = x.isin ? "#i=" + x.isin : "#m=" + encodeURIComponent(x.key) + "&n=" + encodeURIComponent(x.name || x.key), nm = itemName(x), code = x.isin || x.key, named = nm && nm !== code;
     const st = x.isin ? statusOf(x.isin) : null, filled = x.isin && !st, note = st ? noPriceHTML(checkRec(x.key), x.isin) : "";
-    return `<tr class="click${note ? " hasnote" : ""}" data-go="${esc(href)}"${filled ? ` data-bond="${esc(x.isin)}"` : ""}${named ? "" : ' data-noname="1"'}><td class="bname"><a href="${esc(href)}"${named ? "" : ' class="mono"'}>${esc(named ? nm : code)}</a><div class="small muted"><span class="mono">${esc(code)}</span><span class="bterms"></span></div></td>
-      <td class="n bpx">${filled ? '<span class="spin"></span>' : `<span class="muted small">${st ? "Trading ended" : "on its page"}</span>`}</td><td class="n bchg"></td>${perf.map(([k]) => `<td class="n bp" data-p="${k}"></td>`).join("")}<td class="n bytm"></td><td class="n bytc"></td></tr>${note ? `<tr class="click rownote bnote" data-go="${esc(href)}"><td colspan="${5 + perf.length}"><div class="small pxnote">${note}</div></td></tr>` : ""}`; }).join("");
+    return `<tr class="click brow${note ? " hasnote" : ""}" data-go="${esc(href)}"${filled ? ` data-bond="${esc(x.isin)}"` : ""}${named ? "" : ' data-noname="1"'}><td class="bname"><a href="${esc(href)}"${named ? "" : ' class="mono"'}>${esc(named ? nm : code)}</a><div class="small muted"><span class="mono">${esc(code)}</span><span class="bterms"></span></div></td>
+      <td class="n bpx">${filled ? '<span class="spin"></span>' : `<span class="muted small">${st ? "Trading ended" : "on its page"}</span>`}</td><td class="n bchg"></td>${perf.map(([k, l]) => `<td class="n bp" data-p="${k}" data-l="${l}"></td>`).join("")}<td class="n bytm" data-l="YTM"></td><td class="n bytc" data-l="YTC"></td></tr>${note ?`<tr class="click rownote bnote" data-go="${esc(href)}"><td colspan="${5 + perf.length}"><div class="small pxnote">${note}</div></td></tr>` : ""}`; }).join("");
   return `<div class="tbl-scroll"><table class="bondt" id="${esc(id)}"><thead><tr><th>Bond</th><th class="n">Price</th><th class="n" title="Today: the change since the previous close">1D</th>${perf.map(([, l, t]) => `<th class="n" title="${esc(t)}">${l}</th>`).join("")}<th class="n" title="Yield to maturity">YTM</th><th class="n" title="Yield to call">YTC</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 const BOND_PERF = [["w1", "1W", "The last week"], ["m1", "1M", "The last 4 weeks"], ["ytd", "YTD", "Since the last close of last year (year to date)"], ["y1", "1Y", "The last 12 months"]];
@@ -5441,7 +5491,7 @@ function perfOf(p, key, q) {
   return r != null && isFinite(r) ? r : null;
 }
 
-const liveHref = x => x.isin ? "#i=" + x.isin : "#m=" + encodeURIComponent(x.key) + "&n=" + encodeURIComponent(x.name || x.key);
+const liveHref =x => x.isin ? "#i=" + x.isin : "#m=" + encodeURIComponent(x.key) + "&n=" + encodeURIComponent(x.name || x.key);
 function liveCodeLine(x) {
   const off = !!x.tv && offMarketTv(x, x.tv), e = off && x.isin && DIR.ready ? DIR.byIsin.get(x.isin) : null, h = e ? homeListing(e) : null;
   if (h) x = Object.assign({}, x, { tv: h.tv }); else if (off) return `<span class="mono">${esc(x.isin || x.key)}</span>`;
@@ -5456,10 +5506,10 @@ function liveTableHTML(items, o) {
   const span = perf ? 3 + PERF_COLS.length : 4, grouped = o.groups || [["", items]];
   const rows = grouped.map(([label, list]) => (label ? `<tr class="lgroup"><th colspan="${span}">${esc(label)} <span class="cnt">${fmtInt(list.length)}</span></th></tr>` : "") + list.map(atMarket).map(x => {
     const nm = itemName(x), href = liveHref(x), st = x.isin ? statusOf(x.isin) : null, note = st ? noPriceHTML(checkRec(x.key), x.isin) : "";
-    return `<tr class="click${note ? " hasnote" : ""}" data-go="${esc(href)}" data-key="${esc(x.key)}"${x.isin && !st ? ` data-live="${esc(x.isin)}" data-lk="${esc(monKind(x))}" data-ltv="${esc(x.tv || "")}" data-lname="${esc(nm)}" data-lccy="${esc(marketCcy(x))}"` : ""}>
+    return `<tr class="click lrow${note ? " hasnote" : ""}" data-go="${esc(href)}" data-key="${esc(x.key)}"${x.isin && !st ? ` data-live="${esc(x.isin)}" data-lk="${esc(monKind(x))}" data-ltv="${esc(x.tv || "")}" data-lname="${esc(nm)}" data-lccy="${esc(marketCcy(x))}"` : ""}>
       <td class="lname"><a href="${esc(href)}"${nm === (x.isin || x.key) ? ' class="mono"' : ""}><b>${esc(nm)}</b></a><div class="small muted">${nm === (x.isin || x.key) && !(x.tv && !isBondTv(x.tv) && !tvcOnly(x.tv)) ? "name not known" : liveCodeLine(x)}</div></td>
       ${st ? `<td class="n lpx"><span class="chip endedchip">Trading ended</span></td><td class="n lchg"></td>${perf ? '<td class="n lp"></td>'.repeat(PERF_COLS.length) : '<td class="small lwhen"></td>'}`
-        : perf ? `<td class="n lpx"></td><td class="n lchg"></td>${PERF_COLS.map(([k]) => `<td class="n lp" data-p="${k}"></td>`).join("")}`
+        : perf ? `<td class="n lpx"></td><td class="n lchg"></td>${PERF_COLS.map(([k, l]) => `<td class="n lp" data-p="${k}" data-l="${l}"></td>`).join("")}`
         : `<td class="n lpx"></td><td class="n lchg"></td><td class="small lwhen"></td>`}</tr>${note ? `<tr class="click rownote lnote" data-go="${esc(href)}"><td colspan="${span}"><div class="small pxnote">${note}</div></td></tr>` : ""}`;
   }).join("")).join("");
   return `<div class="tbl-scroll"><table class="livet${o.heat ? " heat" : ""}" id="${esc(o.id)}" data-lview="${perf ? "performance" : "prices"}"><thead><tr><th>${esc(o.first || "Instrument")}</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -5717,13 +5767,13 @@ function invCheckCardDraw(card) {
     ${fixed.length ? `<p class="small" style="margin:8px 0 0" id="chkFixed">The self-diagnosis found <b>${fmtInt(fixed.length)}</b> that the first look did not: ${andList([["market", "on another market of the same instrument"], ["ei", "through Euroinvestor's Nordic code"], ["onv", "through onvista's German code"]].filter(([k]) => byFix(k)).map(([k, t]) => fmtInt(byFix(k)) + " " + t))}. The Overview now shows those markets.</p>` : ""}
     <div class="row" style="margin:10px 0 6px;gap:8px 14px;flex-wrap:wrap"><div class="seg" role="group" aria-label="Which investments">${CHK_FILTERS.map(([k, label]) => `<button type="button" data-chkf="${k}" class="${k === CHK.filter ? "on" : ""}" aria-pressed="${k === CHK.filter}">${esc(label)} <span class="cnt">${fmtInt(rowsAll.filter(pass[k]).length)}</span></button>`).join("")}</div>
       <input type="search" id="chkQ" placeholder="Filter by name or ISIN" aria-label="Filter the result" style="flex:0 1 260px" value="${esc(CHK.q)}"></div>
-    ${rows.some(x => x.r.s === "none" && !priceWhere(x.w.isin)) ? `<p class="small muted nfnote" style="margin:0 0 6px">${NOT_FOUND_NOTE}</p>` : ""}<div class="tbl-scroll"><table id="chkTable"><thead><tr><th>Investment</th><th>Result</th><th>Price, its source and when it is renewed, or why there is none</th><th>What the app tried</th></tr></thead><tbody>${rows.slice(0, CHK.shown).map(({ key, w, r }) => {
+    ${rows.some(x => x.r.s === "none" && !priceWhere(x.w.isin)) ? `<p class="small muted nfnote" style="margin:0 0 6px">${NOT_FOUND_NOTE}</p>` : ""}<div class="tbl-scroll"><table id="chkTable" class="stackm"><thead><tr><th>Investment</th><th>Result</th><th>Price, its source and when it is renewed, or why there is none</th><th>What the app tried</th></tr></thead><tbody>${rows.slice(0, CHK.shown).map(({ key, w, r }) => {
       const href = key.includes(":") ? "#m=" + encodeURIComponent(key) + "&n=" + encodeURIComponent(w.name) : "#i=" + key;
       const nm = w.name && w.name !== key ? w.name : r.n || "", steps = invTried(r).map(esc);
       return `<tr data-key="${esc(key)}"><td><a href="${esc(href)}"><b${nm ? "" : ' class="mono"'}>${esc(nm || key)}</b></a>${nm ? `<div class="small muted mono">${esc(key)}</div>` : ""}</td>
-        <td><span class="chip chk-${r.s}">${esc(ICHK_LABEL[r.s] || r.s)}</span>${r.fix ? `<div class="small" style="margin-top:4px">Found by the self-diagnosis: ${esc(FIX_TEXT[r.fix])}${r.was ? ` (was ${esc(r.was)})` : ""}</div>` : ""}</td>
-        <td class="small pxcell" data-isin="${esc(w.isin || "")}">${pxCellHTML(r, w.isin)}</td>
-        <td class="small muted">${steps.length > 5 ? steps.slice(0, 4).join("<br>") + `<details><summary>${steps.length - 4} more</summary>${steps.slice(4).join("<br>")}</details>` : steps.join("<br>")}</td></tr>`; }).join("") || `<tr><td colspan="4" class="empty">Nothing here.</td></tr>`}
+        <td data-l="Result"><span class="chip chk-${r.s}">${esc(ICHK_LABEL[r.s] || r.s)}</span>${r.fix ? `<div class="small" style="margin-top:4px">Found by the self-diagnosis: ${esc(FIX_TEXT[r.fix])}${r.was ? ` (was ${esc(r.was)})` : ""}</div>` : ""}</td>
+        <td class="small pxcell" data-l="Price, its source, or why there is none" data-isin="${esc(w.isin || "")}">${pxCellHTML(r, w.isin)}</td>
+        <td class="small muted" data-l="What the app tried">${steps.length > 5 ? steps.slice(0, 4).join("<br>") + `<details><summary>${steps.length - 4} more</summary>${steps.slice(4).join("<br>")}</details>` : steps.join("<br>")}</td></tr>`; }).join("") || `<tr><td colspan="4" class="empty">Nothing here.</td></tr>`}
       ${rows.length > CHK.shown ? `<tr class="wmore"><td colspan="4"><span class="small muted">Showing ${fmtInt(CHK.shown)} of ${fmtInt(rows.length)}. </span><button class="mini" type="button" id="chkMore">Show all ${fmtInt(rows.length)}</button></td></tr>` : ""}</tbody></table></div>`;
   $("#chkAgain").onclick = () => startInvCheck();
   if ($("#chkMissing")) $("#chkMissing").onclick = () => startInvCheck({ only: "missing" });
@@ -5770,8 +5820,9 @@ const HOME_PAGE = 100, WPAGE = 100;
 const MON_TV = 25;
 const HOME = { all: {} };
 const oneOf = label => ({ Shares: "share", ETFs: "ETF", Funds: "fund", Bonds: "bond", Warrants: "warrant", Markets: "market" })[label] || "instrument";
-const MD_READ_HTML = (price, noTick) => keyHTML("How to read the table", [["Price:", price || "the last price, in the currency under the name"], ["Chg, Chg %:", "the change since the previous close, in that unit and in %"],
-  ["Open, High, Low:", "the day's first, highest and lowest price"], ["Prev:", "the previous close"], ["D after a name:", "the price comes about 15 minutes late"], !noTick && ["Under the name:", "its ticker, its market and the currency of its price"], ["A line:", noTick ? "click it for the market's page in the app, with its chart" : "click it for the instrument's page in the app, with its chart"]]);
+const TV_COLS_READ = unit => phoneNow() ? [["Chg %:", "the change since the previous close, in %"], ["Open, High, Low, Prev:", "shown on a computer's wider screen, not on a phone's"]]
+  : [["Chg, Chg %:", `the change since the previous close, in that ${unit} and in %`], ["Open, High, Low:", "the day's first, highest and lowest price"], ["Prev:", "the previous close"]];
+const MD_READ_HTML = (price, noTick) => keyHTML("How to read the table", [["Price:", price || "the last price, in the currency under the name"], ...TV_COLS_READ("unit"), ["D after a name:", "the price comes about 15 minutes late"], !noTick && ["Under the name:", "its ticker, its market and the currency of its price"], ["A line:", noTick ? "click it for the market's page in the app, with its chart" : "click it for the instrument's page in the app, with its chart"]]);
 const bondPanel = tv => isBondTv(tv) && !isBenchTv(tv);
 const itemName = x => (x.name && x.name !== (x.isin || x.key) ? x.name : (checkRec(x.key) || {}).n) || x.isin || x.key || "";
 const byItemName = (a, b) => alpha(itemName(a), itemName(b));
@@ -6123,13 +6174,12 @@ function pageWatch() {
     $("#monSrc").innerHTML = tvAll.length && !appAll.length ? srcTag("TradingView", "each instrument's market, real-time or about 15 minutes late") : tvAll.length ? LIST_TAG : LIVE_TAG;
     $("#monNote").innerHTML = tvAll.length ? keyHTML("How to read the table", perfV ? [["Price:", "the last price, in the currency under the name"], ["Today:", "the change since the previous close, in %"],
       ["1W, 1M, 6M, 1Y:", "the change over 1 week, 1 month, 6 months and 1 year, in %"], TICK, D, ROW]
-      : [["Price:", "the last price, in the currency under the name"], ["Chg, Chg %:", "the change since the previous close, in that currency and in %"],
-      ["Open, High, Low:", "the day's first, highest and lowest price"], ["Prev:", "the previous close"], TICK, D, ROW]) : liveKey;
+      : [["Price:", "the last price, in the currency under the name"], ...TV_COLS_READ("currency"), TICK, D, ROW]) : liveKey;
     body.className = "";
     const groups = WATCH_KINDS.map(([k, label]) => [label, appAll.filter(x => monKind(x) === k)]).filter(([, g]) => g.length);
     const appHead = !tvAll.length ? "" : perfV ? `${fmtInt(appAll.length)} with an ISIN, each with its changes since the end of last year` : `${fmtInt(appAll.length)} more, each price with its day and time`;
     body.innerHTML = tvTables.map((t, i) => `<div id="monT${i}" class="montbl"></div>`).join("")
-      + (appAll.length ? `${appHead ? `<h3 style="margin:14px 0 4px">${appHead}</h3><div class="small muted" id="monLiveNote" style="margin:0 0 6px">${liveKey}</div>` : ""}${perfV ? `<p class="small muted phone-only" style="margin:0 0 4px">${esc(PERF_COLS.map(c => c[1]).join(", "))}: swipe the table to the left.</p>` : ""}${liveTableHTML(appAll, { id: "monL", view: v, heat: heatOn, groups })}` : "");
+      + (appAll.length ? `${appHead ? `<h3 style="margin:14px 0 4px">${appHead}</h3><div class="small muted" id="monLiveNote" style="margin:0 0 6px">${liveKey}</div>` : ""}${liveTableHTML(appAll, { id: "monL", view: v, heat: heatOn, groups })}` : "");
     tvTables.forEach((t, i) => tvListTable($("#monT" + i), t, v === "prices" ? "overview" : "performance", heatOn));
     if (appAll.length) liveWire();
   };
@@ -6275,7 +6325,7 @@ function pageHistory() {
   const h = Store.data.history;
   $("#main").innerHTML = `<h1>My history</h1><p class="muted">Every instrument you opened, newest first (up to 1,000 entries). <span data-where>${esc(deskWhere())}</span></p>
     <div class="card"><div class="row"><input type="search" id="hf" placeholder="Filter by name or ISIN" aria-label="Filter history"><button class="btn" type="button" id="hclear">Clear history</button></div>
-    <div class="tbl-scroll" style="margin-top:10px"><table><thead><tr><th>Instrument</th><th>ISIN or symbol</th><th class="n">Opened</th></tr></thead><tbody id="hrows"></tbody></table></div></div>`;
+    <div class="tbl-scroll" style="margin-top:10px"><table class="plist"><thead><tr><th>Instrument</th><th>ISIN or symbol</th><th class="n">Opened</th></tr></thead><tbody id="hrows"></tbody></table></div></div>`;
   const draw = () => {
     const f = ($("#hf").value || "").toLowerCase();
     const rows = h.filter(x => !f || x.name.toLowerCase().includes(f) || x.key.toLowerCase().includes(f));
@@ -6312,7 +6362,7 @@ function pageSources() {
   ];
   $("#main").innerHTML = `<h1>Data sources</h1><p class="muted">Every source is public and free. Nothing is installed, and no data key or subscription is needed.</p>
     <div class="card"><div class="tbl-scroll"><table class="stackm"><thead><tr><th>What</th><th>Source</th><th>Why this source</th><th>How current</th><th>Conditions</th></tr></thead><tbody>${src.map(r => `<tr>${r.map((c, i) => `<td data-l="${["What", "Source", "Why this source", "How current", "Conditions"][i] || ""}"${i === 0 ? ' style="min-width:150px"' : ""}>${i === 1 ? "<b>" + esc(c) + "</b>" : esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
-    <div class="card"><h2>Markets and how fresh their prices are</h2><div class="tbl-scroll"><table><thead><tr><th>Market</th><th>Shown as</th><th>Hours (local time)</th><th>Now</th></tr></thead><tbody>${Object.entries(VENUES).filter(([k, v]) => (!k.startsWith("EURONEXT_") || k === "EURONEXT_PAR") && v.timing !== "daily").map(([k, v]) => `<tr><td>${esc(k === "EURONEXT_PAR" ? "Euronext (Paris, Amsterdam, Brussels, Lisbon, Dublin)" : v.name)}</td><td>${badge(v.timing)}</td><td class="small">${v.week ? "Sunday evening to Friday evening, New York time" : esc(v.open + "–" + v.close + " " + v.city)}</td><td class="small" data-venue-now="${esc(k)}">${marketStatus(k).open ? "<span class='ok'>Open</span>" : "Closed"}</td></tr>`).join("")}</tbody></table></div>
+    <div class="card"><h2>Markets and how fresh their prices are</h2><div class="tbl-scroll"><table class="plist"><thead><tr><th>Market</th><th>Shown as</th><th>Hours (local time)</th><th>Now</th></tr></thead><tbody>${Object.entries(VENUES).filter(([k, v]) => (!k.startsWith("EURONEXT_") || k === "EURONEXT_PAR") && v.timing !== "daily").map(([k, v]) => `<tr><td>${esc(k === "EURONEXT_PAR" ? "Euronext (Paris, Amsterdam, Brussels, Lisbon, Dublin)" : v.name)}</td><td>${badge(v.timing)}</td><td class="small" data-l="Hours">${v.week ? "Sunday evening to Friday evening, New York time" : esc(v.open + "–" + v.close + " " + v.city)}</td><td class="small" data-l="Now" data-venue-now="${esc(k)}">${marketStatus(k).open ? "<span class='ok'>Open</span>" : "Closed"}</td></tr>`).join("")}</tbody></table></div>
     <p class="small muted">Exchange holidays are not known to the app: on a holiday a market is shown as open but its price does not change.</p></div>
     <div class="card"><h2>What free sources do not show inside the app, and where to look</h2><ul>
       <li><b>London Stock Exchange prices in TradingView's panels.</b> TradingView does not show London in free panels. The app reads the price in London itself (onvista, in pence, about 15 minutes late) and shows it in the lists and at the top of the share's quote; TradingView's quote and chart on the page show the same share in euros on gettex (real-time), or its US listing.</li>
@@ -6514,7 +6564,7 @@ function pageCheck() {
   setTab("check");
   $("#main").innerHTML = `<h1>Source check</h1><p class="muted">The app checks, from this device and this network, that each source answers: when it opens and then every hour, by itself. If a source still does not work when checked again a few minutes later, a bar under the tabs says which and what may be missing.</p>
     <div class="card"><div class="row"><span class="small muted" id="chkInfo" style="flex:1 1 360px"></span><button class="btn" type="button" id="runChk">Check again now</button></div>
-    <div class="tbl-scroll"><table style="margin-top:10px"><thead><tr><th>Source</th><th>Result</th><th>Detail</th></tr></thead><tbody id="chkRows">${CHECKS.map(c => `<tr data-chk="${c.id}"><td><b>${esc(c.name)}</b></td><td class="muted"></td><td></td></tr>`).join("")}</tbody></table></div>
+    <div class="tbl-scroll"><table class="plist" style="margin-top:10px"><thead><tr><th>Source</th><th>Result</th><th>Detail</th></tr></thead><tbody id="chkRows">${CHECKS.map(c => `<tr data-chk="${c.id}"><td><b>${esc(c.name)}</b></td><td class="muted"></td><td></td></tr>`).join("")}</tbody></table></div>
     <p class="small muted" style="margin-top:10px"><b>Busy right now</b> means the source answered, but not in a way the page can read; it usually clears within minutes. A line that says <b>Not reachable</b> means this network or browser blocks that address. IT can allow these addresses (the app only reads from them):</p>${allowListHTML()}
     <h3>Copy the result</h3><div class="row"><button class="btn" id="chkCopy" type="button" disabled>Copy results</button><span class="small muted" id="chkCopyMsg">Paste it in an e-mail to whoever looks after the app.</span></div>
     <textarea id="chkReport" readonly hidden style="margin-top:8px;font-family:var(--mono);font-size:12.5px;min-height:140px"></textarea></div>
@@ -6724,7 +6774,7 @@ window.__ccm = { APP, TECHNICALS, exportWatch, WATCH_ADDED, WATCH_REMOVED, REPOR
   xlsxBlob, zipStore, crc32, pxText, checkRec, drawHomeWatch, drawInvCard, drawInvStatus, pageInvCheck, importModal, invEntry, readAdviceHTML, READ_ADVICE, inflateRaw, unzipIndex,
   parseSheetXml, parseSharedStrings, readOds, readXml2003, readHtmlTables, readBiff, cfbOpen, decodeText, xmlText, fillLatestPrice, PRICE_SRC, paceSleep, PACE, HOSTPACE, CHK, EI_KIND, loadMarketDataPanel,
   DESK, deskSave, deskMerge, deskDecide, deskUnsaved, deskInvUnsaved, invTakeNewest, dataFileHTML, deskOurs, deskFile, deskAppShown, DESK_NAME, appFileData, deskWhere, kv, storeHasContent, backupModal, takeCopy,
-  PRICE_WHERE, priceWhere, priceFacts, pxCellHTML, latestState, monthEndBusinessDay, LP, lpRefresh, lpSchedule, lpReadable, lpNextText, TVT_RENEW, priceWhereHTML, onvRenews, ONV_DE_HOURS, onvVenueKey, NAV, navNote, navLabel, backBar , alpha, byItemName, itemName, LIVE, livePick, liveRead, liveRun, liveFill, liveRec, liveWhere, liveWhereShort, liveDueAt, liveTableHTML, liveCodeLine, liveNextDue, liveOnScreen, heatBg, bondPriceAgain, bondRowsDue, watchPickModal, inTvTable, tvListTable, tvTickLine, marketTv, marketCcy, homeListing, atMarket, offMarketTv, sameCcy, perfOf, perfFits, onvPerf, eiPerf, liveEi, nameStart, qFits, BOND_PERF, PERF_COLS, bondTableHTML, cached, bondInfo, bondRowFill, liveTellNext, invCheckCard, invCheckChanged, gdeltNewsMany, gdeltParts, gdeltJoin, gdeltNow, gdeltKept, newsKeep, newsKeptSave, newsKeptLoad, NEWSPREP, newsPrepRound, newsPrepStart, newsFollowed, GDELT_BATCH, NEWS_KEPT, gdeltBusy, TVQ, EI_PULSE, eiHeldUp, tvInK, tvTableNames, venueOfItem, byTvName, TVN, TV_STEP, tvCover, tvNoDataCover, CHART_LOGO, ONV_TYPE, LIVE_PREF, drawFx, LIVE_SRC_HTML, LIVE_READ, LIVE_READ_PERF, liveLoad, liveSave};
+  PRICE_WHERE, priceWhere, priceFacts, pxCellHTML, latestState, monthEndBusinessDay, LP, lpRefresh, lpSchedule, lpReadable, lpNextText, TVT_RENEW, priceWhereHTML, onvRenews, ONV_DE_HOURS, onvVenueKey, NAV, navNote, navLabel, backBar , alpha, byItemName, itemName, LIVE, livePick, liveRead, liveRun, liveFill, liveRec, liveWhere, liveWhereShort, liveDueAt, liveTableHTML, liveCodeLine, liveNextDue, liveOnScreen, heatBg, bondPriceAgain, bondRowsDue, watchPickModal, inTvTable, tvListTable, tvTickLine, marketTv, marketCcy, homeListing, atMarket, offMarketTv, sameCcy, perfOf, perfFits, onvPerf, eiPerf, liveEi, nameStart, qFits, BOND_PERF, PERF_COLS, bondTableHTML, cached, bondInfo, bondRowFill, liveTellNext, invCheckCard, invCheckChanged, gdeltNewsMany, gdeltParts, gdeltJoin, gdeltNow, gdeltKept, newsKeep, newsKeptSave, newsKeptLoad, NEWSPREP, newsPrepRound, newsPrepStart, newsFollowed, GDELT_BATCH, NEWS_KEPT, gdeltBusy, TVQ, EI_PULSE, eiHeldUp, tvInK, tvTableNames, venueOfItem, byTvName, TVN, TV_STEP, tvCover, tvNoDataCover, CHART_LOGO, ONV_TYPE, LIVE_PREF, drawFx, LIVE_SRC_HTML, LIVE_READ, LIVE_READ_PERF, liveLoad, liveSave, tvSheet, TV_PHONE_CSS, TV_COLS_READ, phoneNow};
 
 function addHomeScreenLinks() {
   if (!/^https?:$/.test(location.protocol)) return;
