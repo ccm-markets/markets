@@ -496,7 +496,7 @@ details.readkey:not([open])>summary{margin:0}
 <script>
 "use strict";
 
-const APP = { name: "CCM Markets", version: "2.0", edition: "browser edition", built: "2026-12-16T16:12" };
+const APP = { name: "CCM Markets", version: "2.0", edition: "browser edition", built: "2026-12-16T16:27" };
 
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
@@ -610,6 +610,15 @@ const Store = {
     return added;
   },
   removeWatch(key) { this.data.watch = this.data.watch.filter(x => x.key !== key); this.save(); },
+  replaceWatchList(list) {
+    const now = new Date().toISOString(), old = new Map(this.data.watch.filter(w => w.isin).map(w => [w.isin, w])), out = this.data.watch.filter(w => !w.isin), seen = new Set();
+    for (const x of list) {
+      if (!x || !x.isin || seen.has(x.isin)) continue;
+      seen.add(x.isin);
+      out.push(old.get(x.isin) || { key: x.isin, isin: x.isin, name: x.name || x.isin, tv: x.tv || "", kind: x.kind || "", added: now, named: x.named !== false, issuer: !!x.issuer });
+    }
+    this.data.watch = out; this.save(); return out.length;
+  },
   removeWatchMany(keys) {
     const out = this.data.watch.filter(x => keys.has(x.key));
     if (out.length) { this.data.watch = this.data.watch.filter(x => !keys.has(x.key)); this.save(); }
@@ -6806,16 +6815,15 @@ function exportForDevice(pre) {
       .catch(e => { if (e && e.name === "AbortError") say("Not sent."); else download(); });
   } else download();
 }
+const LIST_FILE = /\.(xlsx|xlsm|xls|ods|csv|tsv|txt|xml)$/i;
+const MOVE_ACCEPT = ".html,.htm,.json,.xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,.xml,text/html,application/json";
 async function replaceFlow(f, pre, done) {
   const ask = $("#" + pre + "Ask"), msg = $("#" + pre + "Msg");
   ask.innerHTML = ""; msg.textContent = "";
+  if (LIST_FILE.test(f.name)) return replaceListFlow(f, pre, done);
   let c;
   try { c = copyData(await f.text()); }
-  catch (e) {
-    msg.innerHTML = /\.(xlsx|xls|csv|txt)$/i.test(f.name) ? `<span class="bad">This is a list, not a file exported by the app.</span> To add its ISINs to your watchlist, use <b>Add a list of ISINs</b> (in My watchlist).`
-      : `<span class="bad">${esc(e.message && e.message.startsWith("This file") ? e.message : "This file could not be read as a copy of CCM Markets.")}</span>`;
-    return;
-  }
+  catch (e) { msg.innerHTML = `<span class="bad">${esc(e.message && e.message.startsWith("This file") ? e.message : "This file could not be read as a copy of CCM Markets.")}</span>`; return; }
   if (c.kind === "colleague") {
     const r = takeCopy(c);
     msg.innerHTML = r.inv ? `<span class="ok">Taken:</span> ${fmtInt(r.inv)} of CCM's investments, from a colleague's file. Your watchlist, notes and searches stay as they are.`
@@ -6829,6 +6837,24 @@ async function replaceFlow(f, pre, done) {
   $("#" + pre + "No").onclick = () => { ask.innerHTML = ""; msg.textContent = "Nothing changed."; };
   $("#" + pre + "Yes").onclick = () => { Store.replaceFrom(c); deskTell(); route(); done(`<span class="ok">Replaced:</span> ${esc(copyWords(Store.data))} here now.`); };
 }
+async function replaceListFlow(f, pre, done) {
+  const ask = $("#" + pre + "Ask"), msg = $("#" + pre + "Msg");
+  msg.innerHTML = `<span class="spin"></span> Reading ${esc(f.name)}…`;
+  let x;
+  try { x = extractIsins(await readExtractFile(f)); } catch (e) { msg.innerHTML = readAdviceHTML(e); return; }
+  if (!x || !x.list.length) { msg.innerHTML = `<span class="bad">No ISIN found in this file.</span> The app looks for a column of ISINs: 12 characters, such as DK0010181759.`; return; }
+  msg.textContent = "";
+  const list = bulkPrepare(x.list), mine = Store.data.watch.filter(w => w.isin).length, keep = Store.data.watch.length - mine;
+  const nw = (n, one, more) => fmtInt(n) + " " + (n === 1 ? one : more);
+  ask.innerHTML = `<div class="notice info" style="margin-top:10px"><div><p style="margin:0 0 6px"><b>${esc(f.name)}</b> is a list of ${nw(list.length, "instrument", "instruments")} (the ISIN and the name of each), with no notes.</p>
+    <p style="margin:0 0 8px">${mine ? `It replaces the ${nw(mine, "instrument", "instruments")} with an ISIN in your watchlist` : "It becomes your watchlist"}${keep ? `; the ${nw(keep, "market", "markets")} with no ISIN (an index, a currency) ${keep === 1 ? "stays" : "stay"}` : ""}. Your notes and searches stay. To add it to your watchlist instead, use <b>Add a list of ISINs</b>.</p>
+    <div class="row" style="gap:8px"><button class="btn primary" type="button" id="${pre}Yes">Replace</button><button class="btn" type="button" id="${pre}No">Cancel</button></div></div></div>`;
+  $("#" + pre + "No").onclick = () => { ask.innerHTML = ""; msg.textContent = "Nothing changed."; };
+  $("#" + pre + "Yes").onclick = () => {
+    const n = Store.replaceWatchList(list); deskTell(); route(); bulkIdentify();
+    done(`<span class="ok">Replaced:</span> your watchlist has ${nw(n, "instrument", "instruments")} now.`);
+  };
+}
 function watchMoveModal(kind, msg) {
   if (typeof msg !== "string") msg = "";
   const exp = kind === "export";
@@ -6838,9 +6864,9 @@ function watchMoveModal(kind, msg) {
     <button class="btn primary" type="button" id="wmDevice">Export for my phone or computer</button>
     <h3>For a colleague</h3><p class="small muted">An Excel file with the ISIN and name of each instrument, and nothing else: no notes. Your colleague adds them with <b>Add a list of ISINs</b>.</p>
     <button class="btn" type="button" id="wmExcel">Excel for a colleague</button>`
-    : `<p class="small muted" id="wmHow">Choose the file you exported on your phone or computer (<b>Export my watchlist</b> there). It takes the place of the watchlist, notes and searches here: you see both before anything changes. CCM's investments are taken only if the file's list is newer.</p>
-    <label class="small">The file: <input type="file" id="wmFile" accept=".html,.htm,.json,text/html,application/json"></label>
-    <p class="small muted" style="margin:6px 0 0">A colleague's Excel list of ISINs is added with <b>Add a list of ISINs</b> instead.</p>`}
+    : `<p class="small muted" id="wmHow">Choose the file you exported on your phone or computer (<b>Export my watchlist</b> there). It takes the place of the watchlist, notes and searches here: you see both before anything changes. CCM's investments are taken only if the file's list is newer. An Excel list of ISINs works too: it replaces the instruments, and has no notes.</p>
+    <label class="small">The file: <input type="file" id="wmFile" accept="${MOVE_ACCEPT}"></label>
+    <p class="small muted" style="margin:6px 0 0">To add a colleague's list to your watchlist instead of replacing it, use <b>Add a list of ISINs</b>.</p>`}
     <div id="wmAsk"></div><p class="small" id="wmMsg">${msg}</p><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" type="button" id="wmClose">Close</button></div></div></div>`;
   $("#wmClose").onclick = () => { $("#modalRoot").innerHTML = ""; };
   if (exp) {
@@ -6858,7 +6884,7 @@ function backupModal(msg) {
     <h3>Your phone and your computer</h3>
     <p class="small muted" id="bkHow">To have the same watchlist, notes and searches on both: press <b>Export my data</b> here (or <b>Export my watchlist</b> in My watchlist) and send the file to yourself (e-mail, Teams, AirDrop…); on the other device, press <b>Replace with a file</b> here (or <b>Import my watchlist</b> in My watchlist) and choose it. What that device holds is replaced by what the file holds; CCM's investments, only when the file's list is newer.</p>
     <div class="row" style="gap:8px 12px;flex-wrap:wrap;align-items:center"><button class="btn" type="button" id="bkExport">Export my data</button>
-      <label class="small">Replace with a file: <input type="file" id="bkFile" accept=".html,.htm,.json,text/html,application/json"></label></div>
+      <label class="small">Replace with a file: <input type="file" id="bkFile" accept="${MOVE_ACCEPT}"></label></div>
     <p class="small muted" style="margin:6px 0 0">A colleague's file of CCM's investments is taken here too: it changes only those.</p>
     <div id="bkAsk"></div><p class="small" id="bkMsg">${msg}</p><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" type="button" id="bkClose">Close</button></div></div></div>`;
   deskBoxDraw();
