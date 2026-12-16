@@ -253,6 +253,7 @@ ol.news li.flash{animation:flash 1.6s ease-out}
 
 .tvbox.h-info-bond iframe{min-height:236px}
 @media (max-width:700px){.tvbox.h-info-bond iframe{min-height:300px}}
+.tvbox.h-info-bond.tvscaled iframe{min-height:236px}
 .lst button.nodata{opacity:.55;cursor:not-allowed;background:#f4f3ef}
 #onvVenues summary{cursor:pointer;color:var(--oak)}
 #onvVenues table{margin-top:6px}
@@ -333,6 +334,8 @@ a.chip.invchip{background:#e7eef4;color:#22435e;text-decoration:none}
 .livet td.lwhen b.warn{color:#7E5714}
 .livet.heat td.lp,.livet.heat td.lchg{color:#1b1b1b}
 .livet.heat td.lp .pos,.livet.heat td.lp .neg,.livet.heat td.lchg .pos,.livet.heat td.lchg .neg{color:inherit;font-weight:600}
+.bondt.heat td.bp,.bondt.heat td.bchg{color:#1b1b1b}
+.bondt.heat td.bp .pos,.bondt.heat td.bp .neg,.bondt.heat td.bchg .pos,.bondt.heat td.bchg .neg{color:inherit;font-weight:600}
 @media (max-width:700px){.livet td.lwhen{min-width:0}}
 .livet tr.lgroup th{background:var(--pigelin);text-transform:uppercase;letter-spacing:.04em;font-size:12px;padding:6px 8px;text-align:left}
 .livet tr.lgroup th .cnt{font-weight:400;color:var(--muted, #6b6b6b);margin-left:4px}
@@ -376,6 +379,9 @@ a.chip.invchip{background:#e7eef4;color:#22435e;text-decoration:none}
 .bondt tbody tr.click:hover + tr.rownote,.livet tbody tr.click:hover + tr.rownote{background:var(--pigelin)}
 .bondt tbody tr.hasnote:has(+ tr.rownote:hover),.livet tbody tr.hasnote:has(+ tr.rownote:hover){background:var(--pigelin)}
 .mdbox .tvwait{margin:14px 0 0 12px}
+.tvbox.tvscaled>.tradingview-widget-container{width:var(--tvw)!important;transform:scale(var(--tvs));transform-origin:0 0}
+.tvbox.tvscaled[data-vh]>.tradingview-widget-container{height:var(--tvh)!important}
+.tvstack>.tvbox+.tvbox{margin-top:6px}
 .livet .lwin{display:none}
 details.readkey>summary{cursor:pointer}
 details.readkey:not([open])>summary{margin:0}
@@ -386,10 +392,10 @@ details.readkey:not([open])>summary{margin:0}
   .bar .usr{grid-column:2;grid-row:1}
   .bar .search{grid-column:1/-1;grid-row:2;min-width:0;flex:none}
   body.home .bar .search{display:none}
-  nav.tabs{padding:0 6px;scrollbar-width:none}
-  nav.tabs::-webkit-scrollbar{display:none}
-  nav.tabs a{padding:8px 10px 9px}
+  nav.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2px;padding:0 6px}
+  nav.tabs a{padding:8px 2px 9px;text-align:center;overflow:hidden;text-overflow:ellipsis}
   main{padding:16px 12px 32px}
+  .h-ta{height:1060px}    
   .card{margin-left:-12px;margin-right:-12px;border-radius:0;border-left:0;border-right:0;padding:14px 12px}
   .report{padding:16px 12px}
   .mdbox tv-market-data{--ccm-namew:9999px}
@@ -410,23 +416,25 @@ details.readkey:not([open])>summary{margin:0}
   .livet tr.lrow>td.lpx>*{grid-column:4/6;grid-row:1;justify-self:end;text-align:right}
   .livet tr.lrow>td.lpx>b{white-space:nowrap}
   .livet tr.lrow>td.lpx>div{grid-column:1/-1;grid-row:3;justify-self:start;text-align:left;max-width:none;min-width:0;margin:0}
-  .livet tr.lrow>td.lchg{grid-column:4/6;grid-row:2;text-align:right}
+  .livet tr.lrow>td.lchg{grid-column:4/6;grid-row:2;text-align:right;justify-self:end}
   .livet tr.lrow>td.lwhen{display:none}
   .livet tr.lrow>td.lp{grid-row:4}
   .livet tr.lrow>td.lp:empty{display:none}
-  .livet.heat tr.lrow>td.lp,.livet.heat tr.lrow>td.lchg{padding:1px 4px;border-radius:4px}
+  .livet.heat tr.lrow>td.lp,.livet.heat tr.lrow>td.lchg,.bondt.heat tr.brow>td.bp,.bondt.heat tr.brow>td.bchg{padding:1px 4px;border-radius:4px}
   table.livet[data-lview=prices] .lwin{display:block}
   .bondt tr.brow{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.78fr) minmax(0,1.37fr);column-gap:6px}
   .bondt tr.brow>td.bname{grid-column:1/5;grid-row:1/3}
   .bondt tr.brow>td.bpx{grid-column:5/7;grid-row:1;text-align:right}
   .bondt tr.brow>td.bpx>b{white-space:nowrap}
-  .bondt tr.brow>td.bchg{grid-column:5/7;grid-row:2;text-align:right}
+  .bondt tr.brow>td.bchg{grid-column:5/7;grid-row:2;text-align:right;justify-self:end}
   .bondt tr.brow>td.bytm{grid-column:5}
   .bondt tr.brow>td.bytc{grid-column:6}
   .bondt tr.brow>td.bytc>div{font-size:11.5px;line-height:1.3}
   .bondt tr.brow>td.bp:empty,.bondt tr.brow>td.bytm:empty,.bondt tr.brow>td.bytc:empty{display:none}
-  .bondt tr.brow>td.bytm .bwhy,.bondt tr.brow>td.bytc .bwhy{display:none}
-  .bondt tr.brow:has(td.bpx .bwhy)>td.bytm,.bondt tr.brow:has(td.bpx .bwhy)>td.bytc{display:none}
+  .bondt tr.brow>td.bytm:has(.bwhy){grid-row:4;grid-column:1/-1}
+  .bondt tr.brow>td.bytc:has(.bwhy){grid-row:5;grid-column:1/-1}
+  .bondt tr.brow>td.bytm:has(.bwhy)::before,.bondt tr.brow>td.bytc:has(.bwhy)::before{display:inline;margin-right:6px}
+  .bondt tr.brow>td.bytm .bwhy,.bondt tr.brow>td.bytc .bwhy{display:inline;max-width:none;margin:0 0 0 6px}
   table.stackm thead{display:none}
   table.stackm,table.stackm tbody,table.stackm tr,table.stackm td{display:block;width:auto}
   table.stackm tr{border-bottom:1px solid var(--line);padding:6px 0}
@@ -488,7 +496,7 @@ details.readkey:not([open])>summary{margin:0}
 <script>
 "use strict";
 
-const APP = { name: "CCM Markets", version: "2.0", edition: "browser edition", built: "2026-12-16T12:37" };
+const APP = { name: "CCM Markets", version: "2.0", edition: "browser edition", built: "2026-12-16T14:09" };
 
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
@@ -1337,7 +1345,7 @@ function drawMarketTab(i) {
   const lines = t.symbols.slice().sort((a, b) => alpha(nm(a), nm(b)) || alpha(a[1], b[1])), host = $("#overview"), md = lines.filter(([sym]) => mdAllowed(sym)), qd = lines.filter(([sym]) => !mdAllowed(sym));
   if (md.length) tvTable(host, [{ sectionName: t.title, symbols: md.map(([sym]) => sym) }], "overview", false, 0, true);
   else { tvQuotes(host, qd, t.title); host.insertAdjacentHTML("beforeend", pagesLineHTML(qd.map(([sym, d]) => [marketHref(sym, d), d]))); }
-  $("#mktNote").innerHTML = `<b>${esc(t.title)}:</b> ${esc(t.note)}${md.some(([sym]) => tvInK(sym)) ? " " + esc(TV_K_NOTE) : ""}${md.length ? " Click a line for its page in the app, with its chart." : ""}`;
+  $("#mktNote").innerHTML = `<b>${esc(t.title)}:</b> ${esc(t.note)}${md.some(([sym]) => tvInK(sym)) ? " " + esc(TV_K_NOTE) : ""}${md.length ? " Click a line for its page in the app, with its chart." : phoneNow() ? " " + esc(yieldsKey()) : ""}`;
 }
 const marketHref = (sym, d) => "#m=" + encodeURIComponent(sym) + "&n=" + encodeURIComponent(d);
 const pagesLineHTML = links => `<p class="small pagesline">Each one's page in the app, with its chart: ${links.map(([href, d]) => `<a href="${esc(href)}">${esc(d)}</a>`).join(" · ")}</p>`;
@@ -1630,6 +1638,7 @@ function tvWidget(host, kind, cfg, heightClass) {
   host.style.height = "";
   host.className = "tvbox " + (heightClass || "") + (TV_VIEW_ONLY.has(kind) ? " tvview" : "");
   host.dataset.symbol = cfg.symbol || ""; host.dataset.kind = kind; delete host.dataset.nodata;
+  delete host.dataset.scale; delete host.dataset.vh; host.style.minHeight = ""; ["--tvw", "--tvs", "--tvh"].forEach(p => host.style.removeProperty(p));
   const box = document.createElement("div"); box.className = "tradingview-widget-container";
   const inner = document.createElement("div"); inner.className = "tradingview-widget-container__widget";
   const credit = document.createElement("div"); credit.className = "tradingview-widget-copyright";
@@ -1653,7 +1662,34 @@ function showNetBar() {
   b.hidden = false;
   b.textContent = "Market panels (prices and charts) could not load: this network or browser blocks tradingview.com. Official data and links still work. Open Source check for details.";
 }
-const tvSymbolInfo = (host, symbol, bond) => tvWidget(host, "symbol-info", { symbol, width: "100%" }, "h-info" + (bond ? " h-info-bond" : ""));
+const tvSymbolInfo = (host, symbol, bond, share) => { tvWidget(host, "symbol-info", { symbol, width: "100%" }, "h-info" + (bond ? " h-info-bond" : "")); tvScale(host, tvInfoWidth(symbol, share)); };
+const tvInfoWidth = (symbol, share) => Math.max(share ? 500 : 420, 150 + 27 * String(symbol || "").split(":").pop().length);
+function tvFitHost(host) {
+  if (host.dataset.vh) return;
+  const box = host.querySelector(".tradingview-widget-container"), f = host.querySelector("iframe"); if (!box || !f) return;
+  const s = +host.dataset.scale || 1, h = f.offsetHeight || parseFloat(f.style.height);
+  if (!(h > 0)) return;
+  const cr = box.querySelector(".tradingview-widget-copyright"), ch = (cr && cr.offsetHeight) || 32;
+  const need = Math.ceil((h + ch) * s);
+  if (s < 1) { box.style.height = (h + ch) + "px"; host.style.minHeight = "0px"; if (host.style.height !== need + "px") host.style.height = need + "px"; }
+  else if (host.getBoundingClientRect().height < need - 1) host.style.height = need + "px";
+}
+function tvScale(host, minW, vh) {
+  const box = host && host.querySelector(".tradingview-widget-container"); if (!box || typeof ResizeObserver === "undefined") return;
+  host.style.setProperty("--tvw", minW + "px");
+  if (vh) { host.dataset.vh = vh; host.style.setProperty("--tvh", vh + "px"); }
+  let w0 = -1;
+  const fit = () => {
+    if (!host.isConnected || !host.contains(box)) { ro.disconnect(); return; }
+    const W = host.clientWidth; if (W === w0) return; w0 = W;
+    const s = phoneNow() && W > 0 && W < minW ? W / minW : 1;
+    host.classList.toggle("tvscaled", s < 1); host.style.setProperty("--tvs", s.toFixed(4));
+    host.dataset.scale = s < 1 ? s.toFixed(4) : "";
+    if (vh) host.style.height = s < 1 ? Math.ceil(vh * s) + "px" : "";
+    else { if (s === 1) { box.style.height = ""; host.style.minHeight = ""; } tvFitHost(host); }
+  };
+  const ro = new ResizeObserver(fit); ro.observe(host); fit();
+}
 const TV_NODATA_DAYS = 3;
 function tvNoData(sym) { const t = (Store.data.prefs.tvnd || {})[sym]; return !!t && Date.now() - t < TV_NODATA_DAYS * 86400e3; }
 function tvMarkNoData(sym, on) {
@@ -1668,7 +1704,7 @@ addEventListener("message", e => {
   if (!d || typeof d.name !== "string" || d.name.indexOf("tv-widget-") !== 0) return;
   const f = $$(".tvbox iframe").find(x => x.contentWindow === e.source); if (!f) return;
   const host = f.closest(".tvbox");
-  if (d.name === "tv-widget-resize-iframe" && d.data && +d.data.height > 0) f.style.height = Math.ceil(+d.data.height) + "px";
+  if (d.name === "tv-widget-resize-iframe" && d.data && +d.data.height > 0) { f.style.height = Math.ceil(+d.data.height) + "px"; tvFitHost(host); }
   else if (d.name === "tv-widget-no-data") {
     host.dataset.nodata = "1";
     const taken = !host.dispatchEvent(new CustomEvent("tv-nodata", { bubbles: true, cancelable: true, detail: { symbol: host.dataset.symbol || "" } }));
@@ -1686,9 +1722,17 @@ function tvNoDataCover(host) {
 }
 function tvQuotes(host, rows, title, maxHeight) {
   if (!host || !rows.length) return;
+  if (phoneNow()) {
+    host.innerHTML = ""; host.className = "tvstack"; host.style.height = "";
+    rows.forEach(([name]) => { const d = document.createElement("div"); host.appendChild(d); tvSymbolInfo(d, name, isBondTv(name) && !isBenchTv(name)); });
+    return;
+  }
   tvWidget(host, "market-quotes", { width: "100%", height: "100%", showSymbolLogo: true, isTransparent: false, backgroundColor: "#ffffff", symbolsGroups: [{ name: title, symbols: rows.map(([name, displayName]) => ({ name, displayName })) }] });
   host.style.height = Math.min(maxHeight || 1e6, 74 + 37 * rows.length + 32) + "px";
 }
+const yieldsKey = (today = "the day's") => phoneNow()
+  ? `In each panel, the large figure: the yield, in %; beside it: the change since the previous close, in percentage points and in % of the previous yield; Prev: the previous close; Open: ${today} first; Volume: N/A, a yield has none; Day's range: ${today} lowest and highest.`
+  : `Value: the yield, in %; Change: since the previous close, in percentage points; Chg%: the same change in % of the previous yield; Open, High, Low: ${today} first, highest and lowest; Prev: the previous close.`;
 const benchName = s => { const cc = s.slice(5, 7); return ({ GB: "UK", US: "US" })[cc] || ISIN_COUNTRY[cc] || cc; };
 const tvBench = (host, list) => tvQuotes(host, list.slice().sort((a, b) => alpha(benchName(a), benchName(b))).map(s => [s, benchName(s) + " 10Y"]), "10-year government bonds");
 const tvQuote = (host, symbol) => tvWidget(host, "single-quote", { symbol, width: "100%" }, "h-quote");
@@ -1750,7 +1794,8 @@ function tvChart(host, symbol, name, opts) {
   }
   draw();
 }
-const tvFinancials = (host, symbol) => { tvWidget(host, "financials", { symbol, displayMode: "regular", width: "100%", height: "100%", largeChartUrl: "" }, "h-fin"); tvCover(host, "top", 64, "TradingView's key figures for this company"); };
+const TV_FIN_PHONE_H = 1000;
+const tvFinancials = (host, symbol) => { tvWidget(host, "financials", { symbol, displayMode: "regular", width: "100%", height: "100%", largeChartUrl: "" }, "h-fin"); tvScale(host, 500, TV_FIN_PHONE_H); tvCover(host, "top", 64, "TradingView's key figures for this company"); };
 const tvProfile = (host, symbol) => { tvWidget(host, "symbol-profile", { symbol, width: "100%", height: "100%" }, "h-prof"); tvCover(host, "top", 64, "TradingView's profile of this company"); };
 const TECHNICALS = true;
 const tvTechnicals = (host, symbol) => {
@@ -1764,7 +1809,8 @@ function tvCover(host, edge, px, title, box) {
   const place = () => {
     const f = host.querySelector("iframe"), hr = host.getBoundingClientRect(), fr = f ? f.getBoundingClientRect() : hr;
     if (edge === "logo") Object.assign(c.style, { left: (fr.left - hr.left + box.left) + "px", width: box.width + "px", height: box.height + "px", top: (fr.bottom - hr.top - box.bottom - box.height) + "px" });
-    else Object.assign(c.style, { left: (fr.left - hr.left) + "px", width: fr.width + "px", height: px + "px", top: (edge === "top" ? fr.top - hr.top : fr.bottom - hr.top - px) + "px" });
+    else { const h = px * (+host.dataset.scale || 1);
+      Object.assign(c.style, { left: (fr.left - hr.left) + "px", width: fr.width + "px", height: h + "px", top: (edge === "top" ? fr.top - hr.top : fr.bottom - hr.top - h) + "px" }); }
   };
   place();
   if (typeof ResizeObserver !== "undefined") { const ro = new ResizeObserver(() => { if (!c.isConnected) { ro.disconnect(); return; } place(); }); ro.observe(host); }
@@ -2667,12 +2713,17 @@ function loadMarketDataPanel() {
   s.onerror = () => { TV.failed++; TV.failedHosts.add("widgets.tradingview-widget.com"); showNetBar(); $$(".mdbox").forEach(b => { if (!b.querySelector(".tvfail")) b.insertAdjacentHTML("beforeend", `<div class="tvfail">The table could not load: this network or browser blocks tradingview-widget.com. Each instrument's own page still shows its prices.</div>`); }); };
   document.head.appendChild(s);
 }
-const tvTableHeight = (rows, nSecs, rowPx) => Math.max(160, 72 + (rowPx || 35) * rows + (nSecs > 1 ? 31 * nSecs : 0) + 34);
+const tvPhoneRow = view => (view === "performance" ? 2 : 3) * TV_LINE;
+const tvTableHeight = (rows, nSecs, rowPx, view) => {
+  if (!phoneNow()) return Math.max(160, 72 + (rowPx || 35) * rows + (nSecs > 1 ? 31 * nSecs : 0) + 34);
+  const rp = rowPx || tvPhoneRow(view), head = (rowPx && view !== "performance" ? 2 : rp / TV_LINE) * TV_LINE;
+  return Math.max(160, 36 + head + rp * rows + (nSecs > 1 ? rp * nSecs : 0) + 34);
+};
 function tvTable(host, sectors, view, heatmap, rowPx, byName) {
   if (!host) return;
   loadMarketDataPanel();
   const rows = sectors.reduce((n, sct) => n + sct.symbols.length, 0);
-  host.className = "mdbox"; host.style.height = tvTableHeight(rows, sectors.length, rowPx) + "px";
+  host.className = "mdbox"; host.style.height = tvTableHeight(rows, sectors.length, rowPx, view) + "px";
   const el = document.createElement("tv-market-data");
   el.setAttribute("symbol-sectors", JSON.stringify(sectors));
   el.setAttribute("view", view);
@@ -2685,6 +2736,8 @@ function tvTable(host, sectors, view, heatmap, rowPx, byName) {
     const tbl = el.shadowRoot && deepFind(el.shadowRoot, "tv-table")[0], sheet = tvSheet(".body-cell[data-item-key]{cursor:pointer}" + TV_PHONE_CSS);
     if (tbl && tbl.shadowRoot && sheet) {
       if (tbl.getAttribute("data-ccm-v") !== view) tbl.setAttribute("data-ccm-v", view);
+      if (tbl.getAttribute("data-ccm-l") !== (rowPx ? "1" : "0")) tbl.setAttribute("data-ccm-l", rowPx ? "1" : "0");
+      if (!rowPx) { const rv = tvRowVar(tbl), want = phoneNow() ? tvPhoneRow(view) + "px" : ""; if (rv && tbl.style.getPropertyValue(rv) !== want) { if (want) tbl.style.setProperty(rv, want); else tbl.style.removeProperty(rv); } }
       if (!tbl.shadowRoot.adoptedStyleSheets.includes(sheet)) tbl.shadowRoot.adoptedStyleSheets = [...tbl.shadowRoot.adoptedStyleSheets, sheet];
       let cells = !!rowPx;
       if (!rowPx) { const ns = tvSheet(TV_NAMEW_CSS), sc = deepFind(el.shadowRoot, "tv-table-symbol-cell"); sc.forEach(c => { const sr = c.shadowRoot; if (sr && ns && !sr.adoptedStyleSheets.includes(ns)) sr.adoptedStyleSheets = [...sr.adoptedStyleSheets, ns]; }); cells = sc.length > 0 && sc.every(c => c.shadowRoot); }
@@ -2709,15 +2762,38 @@ function tvTableNames(el, sectors) {
   return true;
 }
 const TV_SHEETS = new Map();
-const TV_NAMEW_CSS = ".text{max-inline-size:var(--ccm-namew,180px)!important}";
-const TV_PHONE_CSS = "@media (max-width:600px){.row-headers-inner{inline-size:100%!important}.row-header,.corner{padding-inline:8px!important}"
-  + ":host([data-ccm-v=overview]) .table-wrapper{grid-template-columns:minmax(0,1fr) max-content!important}"
-  + ":host([data-ccm-v=overview]) .col-headers-inner,:host([data-ccm-v=overview]) .body-inner{grid-template-columns:minmax(0,1fr) 0 minmax(0,1fr) 0 0 0 0!important;min-inline-size:0!important}"
-  + ":host([data-ccm-v=overview]) .col-header,:host([data-ccm-v=overview]) .body-cell{padding-inline:6px!important}"
-  + ":host([data-ccm-v=overview]) .col-header:not([data-key=price]):not([data-key=change-percent]),:host([data-ccm-v=overview]) .body-cell:not([data-field-key=price]):not([data-field-key=change-percent]){visibility:hidden;padding:0!important;border:0!important;overflow:hidden;min-inline-size:0!important}"
-  + ":host([data-ccm-v=performance]) .table-wrapper{grid-template-columns:minmax(0,40%) minmax(0,1fr)!important}"
-  + ":host([data-ccm-v=performance]) .col-headers-inner,:host([data-ccm-v=performance]) .body-inner{grid-template-columns:minmax(78px,1fr) repeat(5,minmax(66px,1fr))!important;min-inline-size:0!important}"
-  + ":host([data-ccm-v=performance]) .col-header,:host([data-ccm-v=performance]) .body-cell{padding-inline:6px!important}}";
+const TV_NAMEW_CSS = ".text{max-inline-size:var(--ccm-namew,180px)!important}"
+  + "@media (max-width:600px){tv-symbol-logo{display:none!important}.text{white-space:normal!important;overflow-wrap:anywhere;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25!important}}";
+const TV_PHONE_LAYOUTS = [
+  ['[data-ccm-v=overview][data-ccm-l="1"]', 4, 2, [["price", "1/3"], ["change", 3], ["change-percent", 4], ["open", 1], ["high", 2], ["low", 3], ["prev-close", 4]], ["price", "change", "change-percent"]],
+  ['[data-ccm-v=overview][data-ccm-l="0"]', 3, 3, [["price", 1], ["change", 2], ["change-percent", 3], ["open", 1], ["high", 2], ["low", 3], ["prev-close", "1/-1"]], ["price", "change", "change-percent"]],
+  ["[data-ccm-v=performance]", 3, 2, [["lp", 1], ["1d", 2], ["1w", 3], ["1m", 1], ["6m", 2], ["1y", 3]], null]];
+const TV_LINE = 22;
+function tvPhoneCss() {
+  let css = "@media (max-width:600px){.row-headers-inner{inline-size:100%!important}.row-header,.corner{padding-inline:8px!important}"
+    + ".table-wrapper{grid-template-columns:minmax(0,1fr) max-content!important}"
+    + `.col-headers-inner,.body-inner{min-inline-size:0!important;grid-auto-flow:row!important;grid-auto-rows:${TV_LINE}px!important;grid-template-rows:none!important}`
+    + `.body-cell,.col-header{block-size:${TV_LINE}px!important;min-block-size:0!important;padding-inline:4px!important}.col-header{font-size:11px!important}`
+    + ".body-cell.group-row{grid-column:1/-1!important;block-size:auto!important}";
+  for (const [a, n, lines, place, first] of TV_PHONE_LAYOUTS) {
+    const h = `:host(${a})`, cell = k => `${h} .body-cell[data-field-key="${k}"]`, head = k => `${h} .col-header[data-key="${k}"]`;
+    css += `${h} .table-wrapper{grid-template-rows:${lines * TV_LINE}px minmax(0,1fr)!important}`
+      + `${h} .col-headers-inner,${h} .body-inner{grid-template-columns:repeat(${n},minmax(0,1fr))!important}`
+      + `${h} .body-cell.group-row{grid-row:span ${lines}!important}`
+      + place.map(([k, c]) => `${cell(k)},${head(k)}{grid-column:${c}!important}`).join("");
+    const lastKeys = lastLineKeys(place);
+    css += place.filter(([k]) => !lastKeys.includes(k)).map(([k]) => `${cell(k)},${head(k)}`).join(",") + "{border-block-end:0!important}";
+    if (first) css += first.map(cell).join(",") + "{font-size:13px!important}" + place.filter(([k]) => !first.includes(k)).map(([k]) => cell(k)).join(",") + "{font-size:11.5px!important;color:#6b6b6b}";
+    else css += `${h} .body-cell{font-size:13px!important}`;
+  }
+  return css + "}";
+}
+function lastLineKeys(place) {
+  let start = 0;
+  place.forEach(([, c], i) => { if (i && parseInt(String(c)) <= parseInt(String(place[i - 1][1]))) start = i; });
+  return place.slice(start).map(([k]) => k);
+}
+const TV_PHONE_CSS = tvPhoneCss();
 function tvSheet(css) { if (!TV_SHEETS.has(css)) { let sh = null; try { sh = new CSSStyleSheet(); sh.replaceSync(css); } catch (e) { sh = null; } TV_SHEETS.set(css, sh); } return TV_SHEETS.get(css); }
 const TV_ROW = 44, TV_STEP = { first: 12, more: 15, waitMs: 3000, once: 25 };
 const TV_NUDGE = { afterMs: 3000, max: 2 };
@@ -2732,7 +2808,7 @@ function tvNoKeep(syms) {
 }
 const TV_TICK_CSS = ".text{max-inline-size:var(--ccm-namew,300px)!important}.text::after{content:var(--ccm-tick,'');display:block;font-size:11px;line-height:15px;font-weight:400;color:#7a7468;overflow:hidden;text-overflow:ellipsis}"
   + ".content::after{content:var(--ccm-nf,none);margin-inline-start:8px;font-size:12px;color:#7a7468;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-inline-size:calc(var(--ccm-namew,300px) - 100px)}"
-  + "@media (max-width:600px){.text::after{content:var(--ccm-tick-s,var(--ccm-tick,''))}}";
+  + "@media (max-width:600px){.text::after{content:var(--ccm-tick-s,var(--ccm-tick,''))}tv-symbol-logo{display:none!important}}";
 const tvTickSheet = () => tvSheet(TV_TICK_CSS);
 const TVN = { key: "ccm_markets_tvnames", m: null, t: 0 };
 function tvNames() { if (!TVN.m) { try { TVN.m = window.__tvNamesOff ? {} : JSON.parse(localStorage.getItem(TVN.key) || "{}") || {}; } catch (e) { TVN.m = {}; } } return TVN.m; }
@@ -2793,7 +2869,7 @@ function tvListTable(host, sectors, view, heat, o) {
   let secs = sectors.map(([label, items]) => [label, items.filter(x => x.tv).sort(byTvName)]).filter(([, l]) => l.length);
   const total = secs.reduce((n, [, l]) => n + l.length, 0);
   const upTo = window.__tvStep === false || total <= TV_STEP.once ? total : Math.min(total, TV_STEP.first);
-  host.className = "mdbox"; host.style.height = tvTableHeight(total, secs.length, TV_ROW) + "px";
+  host.className = "mdbox"; host.style.height = tvTableHeight(total, secs.length, TV_ROW, view) + "px";
   if (!host.querySelector("tv-market-data")) host.innerHTML = `<p class="small muted tvwait"><span class="spin"></span> Prices loading…</p>`;
   const token = host.__tvq = {};
   tvqAsk(host, () => { if (host.__tvq === token && host.isConnected) tvListStart(host, secs, total, upTo, view, heat, o, token); else tvqDone(host); });
@@ -2803,7 +2879,7 @@ function tvListStart(host, secs, total, upTo0, view, heat, o, token) {
   const asked = new Map(), nudged = new Map();
   const attr = () => { let left = upTo; return secs.map(([label, l]) => { const part = l.slice(0, Math.max(0, left)); left -= part.length; return { sectionName: label, symbols: part.map(x => x.tv) }; }).filter(sc => sc.symbols.length); };
   tvTable(host, attr(), view, heat, TV_ROW);
-  host.style.height = tvTableHeight(total, secs.length, TV_ROW) + "px";
+  host.style.height = tvTableHeight(total, secs.length, TV_ROW, view) + "px";
   const el = host.querySelector("tv-market-data"); if (!el) { tvqDone(host); return; }
   if (o && o.nameW) el.style.setProperty("--ccm-namew", o.nameW + "px");
   const line = new Map(secs.flatMap(([, l]) => l).map(x => [x.tv, tvTickLine(x)])), lineS = new Map(secs.flatMap(([, l]) => l).map(x => [x.tv, tvTickLineS(x)])), nameOf = new Map(secs.flatMap(([, l]) => l).map(x => [x.tv, itemName(x)]));
@@ -2818,6 +2894,7 @@ function tvListStart(host, secs, total, upTo0, view, heat, o, token) {
       if (tbl && tbl.shadowRoot) {
         const ps = tvSheet(".body-cell[data-item-key]{cursor:pointer}" + TV_PHONE_CSS);
         if (tbl.getAttribute("data-ccm-v") !== view) tbl.setAttribute("data-ccm-v", view);
+        if (tbl.getAttribute("data-ccm-l") !== "1") tbl.setAttribute("data-ccm-l", "1");
         if (ps && !tbl.shadowRoot.adoptedStyleSheets.includes(ps)) tbl.shadowRoot.adoptedStyleSheets = [...tbl.shadowRoot.adoptedStyleSheets, ps];
       }
       for (const c of deepFind(root, "tv-table-symbol-cell")) {
@@ -3064,7 +3141,7 @@ function pageHome() {
       <div id="topOverview" style="margin-top:10px"></div></div>
     <div class="card" id="invCard"></div>
     <div class="card" id="govCard">${cardHead("Government bond yields by country", BOND_TV.benchmarks.length ? srcTag("TradingView (ICE)", "during the day") : srcTag("European Central Bank", "10-year, monthly averages"))}
-      ${BOND_TV.benchmarks.length ? `<p class="small muted" style="margin:-4px 0 8px">Each country's 10-year benchmark government bond, ${BOND_TV.benchWhat === "yield" ? "its yield in per cent" : "its price"}, from ICE through TradingView, during the day. Day by day and for every maturity: the links under the table.</p><div id="govLive"></div><p class="small muted" id="govLiveNote" style="margin:4px 0 0">Value: the yield; Change: since the previous close, in percentage points; Chg%: the same change in % of the previous yield; Open, High, Low: the day's first, highest and lowest; Prev: the previous close.</p>`
+      ${BOND_TV.benchmarks.length ? `<p class="small muted" style="margin:-4px 0 8px">Each country's 10-year benchmark government bond, ${BOND_TV.benchWhat === "yield" ? "its yield in per cent" : "its price"}, from ICE through TradingView, during the day. Day by day and for every maturity: the links under the table.</p><div id="govLive"></div><p class="small muted" id="govLiveNote" style="margin:4px 0 0">${esc(yieldsKey())}</p>`
         : `<p class="small muted" style="margin:-4px 0 8px">Each EU country's 10-year government bond yield, the monthly average the EU uses to compare countries, with the gap to Germany's. Day by day and for every maturity: the links under the table.</p>`}
       <div id="govBody">${BOND_TV.benchmarks.length ? "" : `<span class="spin"></span> Reading the ECB…`}</div></div>
     <div class="card" id="homeWatchCard"></div>
@@ -3448,7 +3525,7 @@ function pageInstrument(isin) {
     $("#srcQuote").innerHTML = $("#srcChart").innerHTML = srcOfListing(sel);
     tvChart($("#ichart"), sel.tv, name);
     if ($("#ita")) tvTechnicals($("#ita"), sel.tv);
-    tvSymbolInfo($("#iinfo"), sel.tv);
+    tvSymbolInfo($("#iinfo"), sel.tv, false, kind0 === "share");
     $("#iread").innerHTML = quoteReadHTML(kind0, sel.ccy || unitOf({ tv: sel.tv, isin }));
     homeLine();
     const eur0 = sel.ccy !== "EUR" ? ls.find(l => l.venue === "GETTEX") : null, said = eur0 ? tvSaid(isin, eur0.tv) : "";
@@ -3921,6 +3998,8 @@ function bondRowFill(r, info) {
   cell(".bpx").innerHTML = px ? `<b>${px}</b><div class="small ${Date.now() - Date.parse(info.at) > 4 * 86400e3 ? "warn" : "muted"}">${esc(whenText(info.at))}</div>` : `<span class="muted small bwhy">${info.error ? "The source did not answer just now: asked again in a minute" : info.src ? "no recent price" : "no free price"}</span>`;
   cell(".bchg").innerHTML = info.chg != null ? `<span class="${info.chg > 0 ? "pos" : info.chg < 0 ? "neg" : ""}">${fmtPct(info.chg)}</span>`
     : info.px != null ? `<span class="muted" title="${esc(info.src === "Nykredit" ? "Nykredit gives the price of the day only, no past prices" : "No previous close from the source")}">–</span>` : "";
+  const heat = !!r.closest("table.heat");
+  cell(".bchg").style.background = heat && info.chg != null ? heatBg(info.chg * 100) : "";
   const pxTxt = v => fmtNum(v, 3).replace(/(\.\d\d)0$/, "$1"), onTxt = (px, at) => px != null ? `the price ${pxTxt(px)}${at ? " of " + whenText(at) : ""}` : "its price";
   cell(".bytm").innerHTML = info.ytm != null ? `<span title="${esc(info.ytmBy === "app" ? `Yield to maturity on ${onTxt(info.on, info.onAt)}, worked out by the app${info.onv != null ? `; onvista's, on the previous close (${onTxt(info.onvOn, info.onvAt)}): ${pctOf(info.onv)}` : ""}` : `Yield to maturity from ${info.ytmBy}${info.on != null ? ", on " + onTxt(info.on, info.onAt) : info.onAt ? ", worked out " + whenText(info.onAt) : ""}`)}">${pctOf(info.ytm)}</span>`
     : `<span class="muted" title="${esc(info.ytmWhy || "")}">–</span>${info.ytmWhy && info.src ? `<div class="small muted bwhy">${esc(info.ytmWhy)}</div>` : ""}`;
@@ -3937,6 +4016,7 @@ function bondRowFill(r, info) {
   r.querySelectorAll("td.bp").forEach(td => {
     const v = info.perf ? perfOf(info.perf, td.dataset.p, pq) ?? perfOf(info.perf, td.dataset.p, null) : null;
     td.innerHTML = v != null ? `<span class="${v > 0 ? "pos" : v < 0 ? "neg" : ""}">${fmtPct(v / 100)}</span>` : info.px != null ? `<span class="muted" title="${esc(info.src === "Nykredit" ? "Nykredit gives the price of the day only, no past prices" : "No change over this period from the source")}">–</span>` : "";
+    td.style.background = heat && v != null ? heatBg(v) : "";
   });
 }
 async function fillBondTables() {
@@ -3997,7 +4077,7 @@ function renderBondMarket(isin, issuerCountry) {
   const show = [IRS_AREAS.includes(cc) && cc !== "DE" ? cc : null, "DE", "U2"].filter(Boolean), inv = investingGovUrl(cc) || investingGovUrl("DE");
   el.innerHTML = `<div class="card" id="bondMarket">${cardHead("Government bond yields" + (country ? ", " + country + (cc !== "DE" ? " and Germany" : "") : ""), benchOf(cc) || benchOf("DE") ? srcTag("TradingView (ICE) and the ECB", "today and monthly averages") : srcTag("ECB", "monthly averages"))}
     <p class="small muted" style="margin:-4px 0 8px">For comparing: the 10-year yield of ${country ? esc(country) + "'s government" : "governments"}${cc !== "DE" ? " and of Germany's, the euro area's reference" : ""}. Not this bond's yield: that is in the panel above, or on TradingView's page of the bond.</p>
-    ${benchOf(cc) || benchOf("DE") ? `<div id="bondLive"></div><p class="small muted" style="margin:4px 0 10px">Today, from ICE through TradingView: the 10-year benchmark government bond${benchOf(cc) && cc !== "DE" && benchOf("DE") ? "s" : ""}, ${BOND_TV.benchWhat === "yield" ? "yield in per cent" : "price"}. Value: the yield; Change: since the previous close, in percentage points; Chg%: the same change in % of the previous yield; Prev: the previous close. Below: the official monthly averages.</p>` : ""}
+    ${benchOf(cc) || benchOf("DE") ? `<div id="bondLive"></div><p class="small muted" style="margin:4px 0 10px">Today, from ICE through TradingView: the 10-year benchmark government bond${benchOf(cc) && cc !== "DE" && benchOf("DE") ? "s" : ""}, ${BOND_TV.benchWhat === "yield" ? "yield in per cent" : "price"}. ${esc(yieldsKey())} Below: the official monthly averages.</p>` : ""}
     <div id="bondIrs"><span class="spin"></span> Reading the ECB…</div>
     <div class="links" style="margin-top:8px"><a class="btn" href="${esc(inv)}" target="_blank" rel="noopener noreferrer">${esc(ISIN_COUNTRY[INVESTING_GOV[cc] ? cc : "DE"])}: yields of every maturity, during the day (Investing.com) ↗</a>${cc && /^[A-Z]{2}$/.test(cc) ? `<a class="btn" href="https://www.tradingview.com/symbols/OTCB-${esc(cc)}10Y/" target="_blank" rel="noopener noreferrer">${esc(country || cc)}: 10-year benchmark bond (TradingView) ↗</a>` : ""}</div></div>`;
   if ($("#bondLive")) tvBench($("#bondLive"), [benchOf(cc), cc !== "DE" ? benchOf("DE") : ""].filter(Boolean));
@@ -5820,8 +5900,8 @@ const HOME_PAGE = 100, WPAGE = 100;
 const MON_TV = 25;
 const HOME = { all: {} };
 const oneOf = label => ({ Shares: "share", ETFs: "ETF", Funds: "fund", Bonds: "bond", Warrants: "warrant", Markets: "market" })[label] || "instrument";
-const TV_COLS_READ = unit => phoneNow() ? [["Chg %:", "the change since the previous close, in %"], ["Open, High, Low, Prev:", "shown on a computer's wider screen, not on a phone's"]]
-  : [["Chg, Chg %:", `the change since the previous close, in that ${unit} and in %`], ["Open, High, Low:", "the day's first, highest and lowest price"], ["Prev:", "the previous close"]];
+const TV_COLS_READ = unit => [["Chg, Chg %:", `the change since the previous close, in that ${unit} and in %`], ["Open, High, Low:", "the day's first, highest and lowest price"],
+  ["Prev:", phoneNow() ? "the previous close (on a phone these four are under the price, in smaller type)" : "the previous close"]];
 const MD_READ_HTML = (price, noTick) => keyHTML("How to read the table", [["Price:", price || "the last price, in the currency under the name"], ...TV_COLS_READ("unit"), ["D after a name:", "the price comes about 15 minutes late"], !noTick && ["Under the name:", "its ticker, its market and the currency of its price"], ["A line:", noTick ? "click it for the market's page in the app, with its chart" : "click it for the instrument's page in the app, with its chart"]]);
 const bondPanel = tv => isBondTv(tv) && !isBenchTv(tv);
 const itemName = x => (x.name && x.name !== (x.isin || x.key) ? x.name : (checkRec(x.key) || {}).n) || x.isin || x.key || "";
@@ -6153,7 +6233,7 @@ function pageWatch() {
       <div class="small muted" id="monNote" style="margin:-4px 0 10px"></div>
       <div id="monBody"></div>
       ${wBonds.length ? `<h3 style="margin:14px 0 4px">Bonds</h3><div class="small muted" id="monBondNote" style="margin:0 0 6px">${BOND_SOURCES} Prices: <span data-livenext></span>.${keyHTML("How to read the bonds", BOND_READ)}</div>${bondTableHTML(wBonds, "monBonds")}` : ""}
-      ${wYields.length ? `<h3 style="margin:14px 0 4px">Government yields</h3><p class="small muted" id="monYieldNote" style="margin:0 0 6px">${fmtInt(wYields.length)} ${wYields.length > 1 ? "yields" : "yield"} from ICE through TradingView, during the day. Value: the yield, in %; Change: since the previous close, in percentage points; Chg%: the same change in % of the previous yield; Open, High, Low: today's first, highest and lowest; Prev: the previous close. A name in My instruments, below, opens its page.</p><div id="monYields"></div>` : ""}
+      ${wYields.length ? `<h3 style="margin:14px 0 4px">Government yields</h3><p class="small muted" id="monYieldNote" style="margin:0 0 6px">${fmtInt(wYields.length)} ${wYields.length > 1 ? "yields" : "yield"} from ICE through TradingView, during the day. ${esc(yieldsKey("today's"))} A name in My instruments, below, opens its page.</p><div id="monYields"></div>` : ""}
       <div class="small muted" id="monMiss" style="margin:8px 0 0">${missHTML()}</div>
     </div>`}
     ${companies.length ? `<div class="card" id="wnews">${cardHead("News about my companies", srcTag("Newspapers and news sites", "newest first"))}<div id="wnewsBody"></div><p class="small muted" id="kpPrepLine" style="margin:10px 0 0" hidden></p></div>` : ""}`;
@@ -6182,6 +6262,8 @@ function pageWatch() {
       + (appAll.length ? `${appHead ? `<h3 style="margin:14px 0 4px">${appHead}</h3><div class="small muted" id="monLiveNote" style="margin:0 0 6px">${liveKey}</div>` : ""}${liveTableHTML(appAll, { id: "monL", view: v, heat: heatOn, groups })}` : "");
     tvTables.forEach((t, i) => tvListTable($("#monT" + i), t, v === "prices" ? "overview" : "performance", heatOn));
     if (appAll.length) liveWire();
+    const bt = $("#monBonds");
+    if (bt && bt.classList.contains("heat") !== heatOn) { bt.classList.toggle("heat", heatOn); $$("tr[data-bond][data-done]", bt).forEach(r => { const i = BINFO[r.dataset.bond]; if (i) bondRowFill(r, i); }); }
   };
   if (wYields.length) tvQuotes($("#monYields"), wYields.map(x => [x.tv, nameNow(x) || x.key]), "Government yields", 760);
   if (wBonds.length) fillBondTables();
@@ -6285,7 +6367,7 @@ function pageReport() {
       ${withPrices && rBondsSel.length ? `<h2>Bond prices and yields, read at ${esc(fmtTime(now))} on ${esc(fmtDate(now))}</h2>${bondTableHTML(rBondsSel, "rBondT")}
         <p class="small">Price: the most recent price found, in per cent of face value and in the bond's currency (98.50 USD: 98.50 dollars for each 100 dollars of face value), with when it came in: from onvista (German trading venues and banks) or, for its mortgage bonds, Nykredit. 1D: the change since the previous close; 1W, 1M, YTD, 1Y: the change of the price over the last week, the last 4 weeks, since the last close of last year and over the last 12 months (onvista's figures; coupons not included; Nykredit gives no past prices, so none for its bonds). YTM: yield to maturity, in per cent a year, if bought at that price and held to maturity: worked out by CCM Markets the way onvista works out its own (onvista's own figure, on the previous close, when no newer price came in), or Nykredit's for its mortgage bonds. YTC: yield to call, the same if the issuer repays the bond at 100 on its call date, on the same price; given only where that call is at 100 (a call in the bond's last year, or the first call of a perpetual or subordinated bond); – where there is none, with the reason. A bond without a price here is priced on its page in the app (TradingView, indicative).</p>` : ""}
       ${withPrices && rYieldsSel.length ? `<h2>Government yields at ${esc(fmtTime(now))} on ${esc(fmtDate(now))}</h2><div id="rBonds"></div>
-        <p class="small">Yields from ICE, through TradingView, in per cent. Change: the change against the previous close, in percentage points; Chg%: the same change in %. Open, High and Low: the day's first, highest and lowest value; Prev: the previous close.</p>` : ""}
+        <p class="small">Yields from ICE, through TradingView. ${esc(yieldsKey())}</p>` : ""}
       <h2>The instruments</h2><div id="rBlocks">${sel.map(block).join("")}</div>
       <h2>Important information</h2><ol class="small rwarn">${REPORT_WARNINGS.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
       <p class="small rfoot">Core Capital Management S.A. · Investment information · For internal use, not to be given to clients · ${esc(fmtDate(now))}</p>`
