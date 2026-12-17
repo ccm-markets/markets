@@ -20,8 +20,8 @@
 --display:"Neue Haas Grotesk Display Pro","NHaasGroteskDSPro-55Rg","Helvetica Neue",Helvetica,Arial,sans-serif;
 --mono:Consolas,"SFMono-Regular",Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip}
+html{scroll-padding-top:120px;background:var(--oak) linear-gradient(var(--bg),var(--bg))}
+body{margin:0;background:var(--oak) linear-gradient(var(--bg),var(--bg));color:var(--ink);font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip}
 a{color:var(--oak);text-underline-offset:2px}
 button{font:inherit;cursor:pointer}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
@@ -224,7 +224,7 @@ ol.news li.flash{animation:flash 1.6s ease-out}
 .wnews-h .mini{text-decoration:none}
 
 .rpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 16px}
-.rpick label{font-size:14px}
+.rpick label{font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:3px;align-items:baseline}    
 .report{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 32px;margin-bottom:16px;max-width:900px}
 .report .rhead{border-bottom:2px solid var(--oak);padding-bottom:10px;margin-bottom:14px}
 .report .rbrand{font-family:var(--display);font-size:22px;color:var(--oak)}
@@ -246,7 +246,7 @@ ol.news li.flash{animation:flash 1.6s ease-out}
 }
 @media print{
   @page{size:A4;margin:14mm 12mm}
-  body{background:#fff}
+  html,body{background:#fff}
   header.top,#netBar,#chkBar,#heroSlot,#foot,#dirWarn,#modalRoot,#kpDl,.noprint{display:none!important}
   main#main{padding:0;max-width:none}
   .report{border:0;border-radius:0;padding:0;max-width:none;margin:0}
@@ -396,6 +396,9 @@ details.readkey:not([open])>summary{margin:0}
   .bar .usr{grid-column:2;grid-row:1}
   .bar .search{grid-column:1/-1;grid-row:2;min-width:0;flex:none}
   body.home .bar .search{display:none}
+  .bar:has(#deskChip:not([hidden])) .usr{grid-column:1/-1;grid-row:2;justify-self:end}
+  .bar:has(#deskChip:not([hidden])) .search{grid-row:3}
+  .wbtns>.btn{flex:1 1 auto;text-align:center}
   nav.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2px;padding:0 6px}
   nav.tabs a{padding:8px 2px 9px;text-align:center;overflow:hidden;text-overflow:ellipsis}
   main{padding:16px 12px 32px}
@@ -500,7 +503,7 @@ details.readkey:not([open])>summary{margin:0}
 <script>
 "use strict";
 
-const APP = { name: "CCM Markets", version: "2.0", edition: "browser edition", built: "2026-12-16T16:49" };
+const APP = { name: "CCM Markets", version: "2.0", edition: "browser edition", built: "2026-12-17T10:21" };
 
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
@@ -3150,7 +3153,7 @@ function pageHome() {
   $("#main").innerHTML = "";
   $("#heroSlot").innerHTML = `<section class="hero"><div class="hero-in">
       <div><h1>Markets today</h1><div class="date">${esc(DAYS[today.getDay()])} ${esc(fmtDate(today))} · prices update by themselves while markets are open</div></div>
-      <div><form class="hsearch" id="heroForm" autocomplete="off"><input id="heroQ" type="search" placeholder="Search by ISIN, ticker or company name" aria-label="Search instruments"><button type="submit">Search</button><div class="sugg" id="heroSugg" hidden></div></form>
+      <div><form class="hsearch" id="heroForm" autocomplete="off"><input id="heroQ" type="search" placeholder="${phoneNow() ? "ISIN, ticker or name" : "Search by ISIN, ticker or company name"}" aria-label="Search instruments"><button type="submit">Search</button><div class="sugg" id="heroSugg" hidden></div></form>
       <div class="hint">For example <button type="button" data-q="DK0010181759">DK0010181759</button> <button type="button" data-q="Carlsberg">Carlsberg</button> <button type="button" data-q="AAPL">AAPL</button> <button type="button" data-q="MSCI World">MSCI World</button></div></div>
     </div></section>`;
   wireSearch($("#heroForm"), $("#heroQ"), $("#heroSugg"));
@@ -6253,7 +6256,7 @@ function pageWatch() {
   const missHTML = () => `${ended.length ? `<p class="endedtext" style="margin:0 0 2px"><b>Trading has ended</b> for ${ended.map(link).join(", ")}: no market prices ${ended.length === 1 ? "it" : "them"} any more. ${ended.length === 1 ? "Its" : "Each one's"} page gives the facts and the source.</p>` : ""}${yieldsOut.length ? `<p style="margin:0 0 2px">Not in the monitor, because TradingView shows ${yieldsOut.length === 1 ? "this government yield" : "these government yields"} only on its own website: ${yieldsOut.map(link).join(", ")}. ICE's yields show in the panels: search the country and the maturity, for example “Germany 10-year”; official euro area yields are in the Overview.</p>` : ""}${noPrice.length ? `<p style="margin:0">Not in the monitor, because no source has ${noPrice.length === 1 ? "its" : "their"} price: ${noPrice.map(link).join(", ")}.</p>` : ""}`;
   const nInv = Store.invList().length;
   const topHTML = `<div class="headrow"><div><h1>My watchlist</h1><p class="muted" style="margin:4px 0 0">${fmtInt(w.length)} instrument${w.length > 1 ? "s" : ""}. <span data-where>${esc(deskWhere())}</span> Prices update by themselves while each market is open; those that are not live show their day and time. Click a name for everything about it.${nInv ? ` CCM's ${fmtInt(nInv)} investments, from the portfolio system's extract, are in the <a href="#home">Overview</a>.` : ""}</p></div>
-      <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" type="button" id="wImport" title="An Excel, CSV or text file with a column of ISINs (a colleague's exported watchlist, for example), or the column pasted">Add a list of ISINs</button><button class="btn" type="button" id="wExport" title="For your phone or computer: your watchlist, notes and searches in a file; or for a colleague: an Excel file with the ISIN and name of each instrument">Export my watchlist</button><button class="btn" type="button" id="wImportMine" title="The file exported on your phone or computer: it takes the place of the watchlist, notes and searches here">Import my watchlist</button><button class="btn" type="button" id="wEdit" title="Remove instruments from your watchlist, and read or write your notes on each">Edit the list</button><a class="btn primary" id="reportBtn" href="#report" title="Choose the instruments on the report's page, then print it or save it as a PDF">Report<span id="reportCount"></span></a></div></div>
+      <div class="row wbtns" style="gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" type="button" id="wImport" title="An Excel, CSV or text file with a column of ISINs (a colleague's exported watchlist, for example), or the column pasted">Add a list of ISINs</button><button class="btn" type="button" id="wExport" title="For your phone or computer: your watchlist, notes and searches in a file; or for a colleague: an Excel file with the ISIN and name of each instrument">Export my watchlist</button><button class="btn" type="button" id="wImportMine" title="The file exported on your phone or computer: it takes the place of the watchlist, notes and searches here">Import my watchlist</button><button class="btn" type="button" id="wEdit" title="Remove instruments from your watchlist, and read or write your notes on each">Edit the list</button><a class="btn primary" id="reportBtn" href="#report" title="Choose the instruments on the report's page, then print it or save it as a PDF">Report<span id="reportCount"></span></a></div></div>
       ${WATCH_ADDED.n >= 0 ? `<p class="notice small" id="wAdded" style="margin:8px 0 0">${WATCH_ADDED.n ? `${fmtInt(WATCH_ADDED.n)} ${WATCH_ADDED.n === 1 ? "instrument" : "instruments"} added to your watchlist${WATCH_ADDED.src ? ` from “${esc(WATCH_ADDED.src)}”` : ""}` : "Nothing new added"}${WATCH_ADDED.had ? ` (${fmtInt(WATCH_ADDED.had)} ${WATCH_ADDED.had === 1 ? "was" : "were"} in it already)` : ""}.${bulkTodo().length ? " Those the app does not know yet are named through GLEIF, the official register, in the background." : ""}</p>` : ""}
       ${watchRemovedHTML()}
       <p class="small muted" id="wExpNote" style="margin:8px 0 0" hidden></p>`;
@@ -6349,7 +6352,7 @@ function pageReport() {
       <div class="headrow" style="margin-top:8px"><div><h1>Report</h1><p class="muted" style="margin:4px 0 0">A printable summary of the instruments you choose: today's prices, what each instrument is, its issuer and its official register data, with the sources and the standard warnings. Print it or save it as a PDF.</p></div>
         <button class="btn primary" type="button" id="printBtn">Print or save as PDF</button></div>
       <div class="card"><div class="chead"><h2>1. Choose the instruments</h2><div class="row" style="gap:10px"><button class="mini" type="button" id="rAll">All</button><button class="mini" type="button" id="rNone">None</button></div></div>
-        <div class="rpick">${items.map(x => `<label><input type="checkbox" data-key="${esc(x.key)}" ${chosen.has(x.key) ? "checked" : ""}> ${esc(x.name)} <span class="small muted">${esc(x.isin || x.key)}</span></label>`).join("")}</div>
+        <div class="rpick">${items.map(x => `<label><input type="checkbox" data-key="${esc(x.key)}" ${chosen.has(x.key) ? "checked" : ""}> <span>${esc(x.name)} <span class="small muted">${esc(x.isin || x.key)}</span></span></label>`).join("")}</div>
         <h2 style="margin-top:16px">2. Choose what to include</h2>
         <div class="row" style="gap:18px"><label class="small"><input type="checkbox" id="rPrices" checked> Today's prices (TradingView)</label><label class="small"><input type="checkbox" id="rDetails" checked> Issuer and register data</label></div>
         <p class="small muted" style="margin:10px 0 0">The report is for CCM's advisors, to look up information, for example during a call with a client: it is not given to clients, and the printed page says so. It has no place for client names, and notes from this app are never included.</p>
